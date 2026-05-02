@@ -1,88 +1,48 @@
 <!--
-    Вкладка «Двухсторонняя привязка» (TwoWay Binding).
-    
-    Режим TwoWay: изменения в UI обновляют источник данных (ViewModel или элемент),
-    и изменения в источнике обновляют UI. Оба направления синхронизированы.
-    
-    UpdateSourceTrigger=PropertyChanged — обновление происходит при каждом нажатии клавиши
-    (по умолчанию для TextBox — при потере фокуса, LostFocus).
+    TwoWayBindingView (ветка LR_2/external-library).
 -->
 <UserControl x:Class="ЛР_1.Views.TwoWayBindingView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="clr-namespace:ЛР_1.ViewModels">
-
-    <UserControl.DataContext>
-        <vm:TwoWayBindingViewModel/>
-    </UserControl.DataContext>
-
+             xmlns:vm="clr-namespace:ЛР_1.ViewModels"
+             xmlns:lib="clr-namespace:LocalizationLib;assembly=LocalizationLib">
+    <UserControl.DataContext><vm:TwoWayBindingViewModel/></UserControl.DataContext>
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="4">
         <StackPanel>
-            <TextBlock Style="{StaticResource SectionTitle}" Text="Двухсторонняя привязка (TwoWay)"/>
-            <TextBlock Style="{StaticResource SectionSubtitle}"
-                       Text="Изменения в UI обновляют источник, и наоборот. Оба направления синхронизированы."/>
-
-            <!-- ===== БЛОК 1: Прямая привязка через ElementName ===== -->
-            <GroupBox Header="🔗 Прямая привязка (ElementName)">
+            <TextBlock Style="{StaticResource SectionTitle}" Text="{Binding [TwoWay_Title], Source={x:Static lib:TranslationProvider.Instance}}"/>
+            <TextBlock Style="{StaticResource SectionSubtitle}" Text="{Binding [TwoWay_Subtitle], Source={x:Static lib:TranslationProvider.Instance}}"/>
+            <GroupBox Header="{Binding [TwoWay_DirectGroup], Source={x:Static lib:TranslationProvider.Instance}}">
                 <StackPanel>
-                    <!-- Два TextBox связаны друг с другом через ElementName.
-                         Mode=TwoWay + UpdateSourceTrigger=PropertyChanged обеспечивают
-                         мгновенную синхронизацию при каждом символе -->
-                    <Label Content="Поле A (источник):"/>
-                    <TextBox x:Name="fieldA" Text="Введите текст" Margin="0,0,0,6"/>
-
-                    <Label Content="Поле B (TwoWay к полю A):"/>
-                    <TextBox Text="{Binding Text, ElementName=fieldA, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                             Margin="0,0,0,4"/>
-                    <TextBlock Style="{StaticResource HintText}"
-                               Text="Оба поля синхронизированы — измените любое из них"/>
-
-                    <!-- Slider ↔ TextBox: можно менять значение как слайдером, так и текстом -->
-                    <Label Content="Слайдер ↔ TextBox (TwoWay через ElementName):" Margin="0,10,0,0"/>
-                    <Slider x:Name="directSlider" Minimum="0" Maximum="100" Value="50"
-                            Margin="0,4,0,6"/>
-                    <TextBox Text="{Binding Value, ElementName=directSlider, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat=F0}"
-                             Margin="0,0,0,4"/>
-                    <TextBlock Style="{StaticResource HintText}"
-                               Text="Введите число в TextBox или двигайте слайдер"/>
+                    <Label Content="{Binding [TwoWay_FieldA], Source={x:Static lib:TranslationProvider.Instance}}"/>
+                    <TextBox x:Name="fieldA" Text="{Binding [TwoWay_FieldADefault], Source={x:Static lib:TranslationProvider.Instance}}" Margin="0,0,0,6"/>
+                    <Label Content="{Binding [TwoWay_FieldB], Source={x:Static lib:TranslationProvider.Instance}}"/>
+                    <TextBox Text="{Binding Text, ElementName=fieldA, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,4"/>
+                    <TextBlock Style="{StaticResource HintText}" Text="{Binding [TwoWay_BothSynced], Source={x:Static lib:TranslationProvider.Instance}}"/>
+                    <Label Content="{Binding [TwoWay_SliderTextBox], Source={x:Static lib:TranslationProvider.Instance}}" Margin="0,10,0,0"/>
+                    <Slider x:Name="directSlider" Minimum="0" Maximum="100" Value="50" Margin="0,4,0,6"/>
+                    <TextBox Text="{Binding Value, ElementName=directSlider, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat=F0}" Margin="0,0,0,4"/>
+                    <TextBlock Style="{StaticResource HintText}" Text="{Binding [TwoWay_SliderHint], Source={x:Static lib:TranslationProvider.Instance}}"/>
                 </StackPanel>
             </GroupBox>
-
-            <!-- ===== БЛОК 2: Привязка через ViewModel ===== -->
-            <GroupBox Header="📦 Привязка через ViewModel">
+            <GroupBox Header="{Binding [TwoWay_VmGroup], Source={x:Static lib:TranslationProvider.Instance}}">
                 <StackPanel>
-                    <!-- Два TextBox привязаны к одному свойству VM.SyncText.
-                         Ввод в любом из них → обновляет SyncText → обновляет второй TextBox.
-                         Это ключевое преимущество ViewModel: можно синхронизировать
-                         произвольное количество элементов через одно свойство -->
-                    <Label Content="Два TextBox привязаны TwoWay к одному свойству VM.SyncText:"/>
-                    <TextBox Text="{Binding SyncText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                             Margin="0,0,0,6"/>
-                    <TextBox Text="{Binding SyncText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                             Margin="0,0,0,4"/>
-                    <TextBlock Style="{StaticResource HintText}"
-                               Text="Оба поля привязаны к SyncText — синхронизация через ViewModel"/>
-
-                    <!-- Slider, TextBox и ProgressBar привязаны к VM.NumericValue.
-                         Slider и TextBox — TwoWay, ProgressBar — OneWay (только чтение) -->
-                    <Label Content="Slider ↔ TextBox через ViewModel (NumericValue):" Margin="0,10,0,0"/>
-                    <Slider Minimum="0" Maximum="100"
-                            Value="{Binding NumericValue, Mode=TwoWay}" Margin="0,4,0,6"/>
-                    <TextBox Text="{Binding NumericValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat=F0}"
-                             Margin="0,0,0,6"/>
-                    <!-- ProgressBar только отображает значение (OneWay) -->
+                    <Label Content="{Binding [TwoWay_SyncLabel], Source={x:Static lib:TranslationProvider.Instance}}"/>
+                    <TextBox Text="{Binding SyncText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,6"/>
+                    <TextBox Text="{Binding SyncText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,4"/>
+                    <TextBlock Style="{StaticResource HintText}" Text="{Binding [TwoWay_SyncHint], Source={x:Static lib:TranslationProvider.Instance}}"/>
+                    <Label Content="{Binding [TwoWay_NumericLabel], Source={x:Static lib:TranslationProvider.Instance}}" Margin="0,10,0,0"/>
+                    <Slider Minimum="0" Maximum="100" Value="{Binding NumericValue, Mode=TwoWay}" Margin="0,4,0,6"/>
+                    <TextBox Text="{Binding NumericValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat=F0}" Margin="0,0,0,6"/>
                     <ProgressBar Value="{Binding NumericValue, Mode=OneWay}" Maximum="100" Margin="0,0,0,4"/>
                     <TextBlock Style="{StaticResource HintText}">
-                        <Run Text="VM.NumericValue = "/><Run Text="{Binding NumericValue, StringFormat=F1, Mode=OneWay}"/>
+                        <Run Text="{Binding [TwoWay_NumericPrefix], Source={x:Static lib:TranslationProvider.Instance}, Mode=OneWay}"/>
+                        <Run Text="{Binding NumericValue, StringFormat=F1, Mode=OneWay}"/>
                     </TextBlock>
-
-                    <!-- ComboBox с TwoWay-привязкой SelectedItem к VM.SelectedColor -->
-                    <Label Content="ComboBox ↔ ViewModel (SelectedColor):" Margin="0,10,0,0"/>
-                    <ComboBox ItemsSource="{Binding AvailableColors}"
-                              SelectedItem="{Binding SelectedColor, Mode=TwoWay}"
-                              Margin="0,0,0,6"/>
+                    <Label Content="{Binding [TwoWay_ComboLabel], Source={x:Static lib:TranslationProvider.Instance}}" Margin="0,10,0,0"/>
+                    <ComboBox ItemsSource="{Binding AvailableColors}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" Margin="0,0,0,6"/>
                     <TextBlock Style="{StaticResource ValueDisplay}">
-                        <Run Text="Выбранный цвет: "/><Run Text="{Binding SelectedColor, Mode=OneWay}"/>
+                        <Run Text="{Binding [TwoWay_SelectedColor], Source={x:Static lib:TranslationProvider.Instance}, Mode=OneWay}"/>
+                        <Run Text="{Binding SelectedColor, Mode=OneWay}"/>
                     </TextBlock>
                 </StackPanel>
             </GroupBox>

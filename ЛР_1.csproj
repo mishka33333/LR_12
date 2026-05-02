@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -10,6 +10,11 @@
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <!-- Ссылка на внешнюю библиотеку локализации -->
+  <ItemGroup>
+    <ProjectReference Include="..\LocalizationLib\LocalizationLib.csproj" />
   </ItemGroup>
 
 </Project>

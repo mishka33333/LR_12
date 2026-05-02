@@ -1,11 +1,7 @@
-<!-- 
-    Главное окно приложения.
-    Содержит TabControl с пятью вкладками, каждая из которых
-    вынесена в отдельный UserControl (в папке Views/).
-    
-    Title привязан к свойству Title в MainViewModel (Mode=OneWay по умолчанию для TextBlock).
-    DataContext устанавливается в MainWindow.xaml.cs (code-behind).
-    Background берётся из словаря ресурсов Styles/Colors.xaml.
+<!--
+    Главное окно (ветка LR_2/external-library).
+    Привязки к TranslationProvider.Instance из внешней библиотеки LocalizationLib.
+    Синтаксис: {Binding [Key], Source={x:Static lib:TranslationProvider.Instance}}
 -->
 <Window x:Class="ЛР_1.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -13,37 +9,46 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:views="clr-namespace:ЛР_1.Views"
+        xmlns:lib="clr-namespace:LocalizationLib;assembly=LocalizationLib"
         mc:Ignorable="d"
-        Title="{Binding Title}"
+        Title="{Binding [AppTitle], Source={x:Static lib:TranslationProvider.Instance}}"
         Height="750" Width="1100"
         MinHeight="600" MinWidth="900"
         Background="{StaticResource PrimaryBgBrush}"
         WindowStartupLocation="CenterScreen">
 
-    <!-- TabControl с пятью вкладками — по одной на каждый тип привязки + триггеры.
-         Каждая вкладка (TabItem) содержит отдельный UserControl.
-         Это выполняет требование задачи: «Содержимое каждой вкладки
-         должно быть вынесено в отдельный элемент». -->
-    <TabControl>
-        <!-- Вкладка a: Привязка по умолчанию (Default) -->
-        <TabItem Header="📋 Привязка по умолчанию">
-            <views:DefaultBindingView/>
-        </TabItem>
-        <!-- Вкладка b: Двухсторонняя привязка (TwoWay) -->
-        <TabItem Header="🔄 Двухсторонняя привязка">
-            <views:TwoWayBindingView/>
-        </TabItem>
-        <!-- Вкладка c: Одноразовая привязка (OneTime) -->
-        <TabItem Header="🔒 Одноразовая привязка">
-            <views:OneTimeBindingView/>
-        </TabItem>
-        <!-- Вкладка d: Односторонние привязки (OneWay / OneWayToSource) -->
-        <TabItem Header="➡️ Односторонние привязки">
-            <views:OneWayBindingsView/>
-        </TabItem>
-        <!-- Вкладка e: Триггеры WPF -->
-        <TabItem Header="⚡ Триггеры">
-            <views:TriggersView/>
-        </TabItem>
-    </TabControl>
+    <DockPanel>
+        <Border DockPanel.Dock="Top"
+                Background="{StaticResource SecondaryBgBrush}"
+                BorderBrush="{StaticResource CardBorderBrush}"
+                BorderThickness="0,0,0,1" Padding="16,6">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <TextBlock Text="{Binding [LangLabel], Source={x:Static lib:TranslationProvider.Instance}}"
+                           VerticalAlignment="Center" Margin="0,0,8,0"
+                           Foreground="{StaticResource SubtitleBrush}"/>
+                <ComboBox ItemsSource="{Binding AvailableLanguages}"
+                          SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                          DisplayMemberPath="DisplayName"
+                          MinWidth="130" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <TabControl>
+            <TabItem Header="{Binding [Tab_Default], Source={x:Static lib:TranslationProvider.Instance}}">
+                <views:DefaultBindingView/>
+            </TabItem>
+            <TabItem Header="{Binding [Tab_TwoWay], Source={x:Static lib:TranslationProvider.Instance}}">
+                <views:TwoWayBindingView/>
+            </TabItem>
+            <TabItem Header="{Binding [Tab_OneTime], Source={x:Static lib:TranslationProvider.Instance}}">
+                <views:OneTimeBindingView/>
+            </TabItem>
+            <TabItem Header="{Binding [Tab_OneWay], Source={x:Static lib:TranslationProvider.Instance}}">
+                <views:OneWayBindingsView/>
+            </TabItem>
+            <TabItem Header="{Binding [Tab_Triggers], Source={x:Static lib:TranslationProvider.Instance}}">
+                <views:TriggersView/>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
 </Window>

@@ -1,83 +1,49 @@
 <!--
-    Вкладка «Одноразовая привязка» (OneTime Binding).
-    Mode=OneTime: значение считывается ОДИН РАЗ при инициализации.
-    Дальнейшие изменения источника НЕ отражаются в UI.
+    OneTimeBindingView (ветка LR_2/external-library).
 -->
 <UserControl x:Class="ЛР_1.Views.OneTimeBindingView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="clr-namespace:ЛР_1.ViewModels">
-
-    <UserControl.DataContext>
-        <vm:OneTimeBindingViewModel/>
-    </UserControl.DataContext>
-
+             xmlns:vm="clr-namespace:ЛР_1.ViewModels"
+             xmlns:lib="clr-namespace:LocalizationLib;assembly=LocalizationLib">
+    <UserControl.DataContext><vm:OneTimeBindingViewModel/></UserControl.DataContext>
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="4">
         <StackPanel>
-            <TextBlock Style="{StaticResource SectionTitle}" Text="Одноразовая привязка (OneTime)"/>
-            <TextBlock Style="{StaticResource SectionSubtitle}"
-                       Text="Значение считывается один раз при инициализации. Дальнейшие изменения источника НЕ отражаются в UI."/>
-
-            <!-- Прямая привязка: ElementName с Mode=OneTime -->
-            <GroupBox Header="🔗 Прямая привязка (ElementName)">
+            <TextBlock Style="{StaticResource SectionTitle}" Text="{Binding [OneTime_Title], Source={x:Static lib:TranslationProvider.Instance}}"/>
+            <TextBlock Style="{StaticResource SectionSubtitle}" Text="{Binding [OneTime_Subtitle], Source={x:Static lib:TranslationProvider.Instance}}"/>
+            <GroupBox Header="{Binding [OneTime_DirectGroup], Source={x:Static lib:TranslationProvider.Instance}}">
                 <StackPanel>
-                    <Label Content="Источник — TextBox (измените текст):"/>
-                    <TextBox x:Name="oneTimeSource" Text="Начальное значение" Margin="0,0,0,6"/>
-
-                    <!-- OneTime: зафиксировано при загрузке, ввод в TextBox НЕ обновит -->
-                    <Label Content="TextBlock с Mode=OneTime (не обновляется):"/>
-                    <TextBlock Text="{Binding Text, ElementName=oneTimeSource, Mode=OneTime}"
-                               Style="{StaticResource ValueDisplay}" Margin="0,0,0,4"/>
-                    <TextBlock Style="{StaticResource HintText}"
-                               Text="Значение зафиксировано при загрузке — изменения TextBox не отражаются"/>
-
-                    <!-- Сравнение: без Mode (по умолчанию OneWay) — БУДЕТ обновляться -->
-                    <Label Content="Сравнение — TextBlock с привязкой по умолчанию:" Margin="0,10,0,0"/>
-                    <TextBlock Text="{Binding Text, ElementName=oneTimeSource}"
-                               Style="{StaticResource ValueDisplay}" Margin="0,0,0,4"/>
-                    <TextBlock Style="{StaticResource HintText}"
-                               Text="Этот TextBlock обновляется, так как используется режим по умолчанию (OneWay)"/>
+                    <Label Content="{Binding [OneTime_SourceLabel], Source={x:Static lib:TranslationProvider.Instance}}"/>
+                    <TextBox x:Name="oneTimeSource" Text="{Binding [OneTime_SourceDefault], Source={x:Static lib:TranslationProvider.Instance}}" Margin="0,0,0,6"/>
+                    <Label Content="{Binding [OneTime_OneTimeLabel], Source={x:Static lib:TranslationProvider.Instance}}"/>
+                    <TextBlock Text="{Binding Text, ElementName=oneTimeSource, Mode=OneTime}" Style="{StaticResource ValueDisplay}" Margin="0,0,0,4"/>
+                    <TextBlock Style="{StaticResource HintText}" Text="{Binding [OneTime_OneTimeHint], Source={x:Static lib:TranslationProvider.Instance}}"/>
+                    <Label Content="{Binding [OneTime_CompareLabel], Source={x:Static lib:TranslationProvider.Instance}}" Margin="0,10,0,0"/>
+                    <TextBlock Text="{Binding Text, ElementName=oneTimeSource}" Style="{StaticResource ValueDisplay}" Margin="0,0,0,4"/>
+                    <TextBlock Style="{StaticResource HintText}" Text="{Binding [OneTime_CompareHint], Source={x:Static lib:TranslationProvider.Instance}}"/>
                 </StackPanel>
             </GroupBox>
-
-            <!-- Привязка через ViewModel: OneTime vs OneWay -->
-            <GroupBox Header="📦 Привязка через ViewModel">
+            <GroupBox Header="{Binding [OneTime_VmGroup], Source={x:Static lib:TranslationProvider.Instance}}">
                 <StackPanel>
-                    <!-- Три свойства с Mode=OneTime — зафиксированы при загрузке -->
-                    <Label Content="Текст (OneTime):"/>
-                    <TextBlock Text="{Binding InitialText, Mode=OneTime}"
-                               Style="{StaticResource ValueDisplay}" Margin="0,0,0,10"/>
-                    <Label Content="Дата (OneTime):"/>
-                    <TextBlock Text="{Binding InitialDate, Mode=OneTime}"
-                               Style="{StaticResource ValueDisplay}" Margin="0,0,0,10"/>
-                    <Label Content="Число (OneTime):"/>
-                    <TextBlock Text="{Binding InitialValue, Mode=OneTime, StringFormat=F1}"
-                               Style="{StaticResource ValueDisplay}" Margin="0,0,0,14"/>
-
-                    <!-- Кнопка меняет значения в VM, но OneTime-привязки НЕ обновятся -->
-                    <Button Content="🔄 Обновить значения в ViewModel"
-                            Command="{Binding UpdateValuesCommand}" Margin="0,0,0,4"/>
-                    <TextBlock Style="{StaticResource HintText}"
-                               Text="Нажмите кнопку — ViewModel обновится, но OneTime-привязки в UI не изменятся!"/>
-
-                    <!-- Блок сравнения: те же свойства с OneWay — они БУДУТ обновляться -->
-                    <Border Background="{StaticResource SecondaryBgBrush}" CornerRadius="8"
-                            Padding="14" Margin="0,16,0,0"
+                    <Label Content="{Binding [OneTime_TextLabel], Source={x:Static lib:TranslationProvider.Instance}}"/>
+                    <TextBlock Text="{Binding InitialText, Mode=OneTime}" Style="{StaticResource ValueDisplay}" Margin="0,0,0,10"/>
+                    <Label Content="{Binding [OneTime_DateLabel], Source={x:Static lib:TranslationProvider.Instance}}"/>
+                    <TextBlock Text="{Binding InitialDate, Mode=OneTime}" Style="{StaticResource ValueDisplay}" Margin="0,0,0,10"/>
+                    <Label Content="{Binding [OneTime_NumberLabel], Source={x:Static lib:TranslationProvider.Instance}}"/>
+                    <TextBlock Text="{Binding InitialValue, Mode=OneTime, StringFormat=F1}" Style="{StaticResource ValueDisplay}" Margin="0,0,0,14"/>
+                    <Button Content="{Binding [OneTime_UpdateButton], Source={x:Static lib:TranslationProvider.Instance}}" Command="{Binding UpdateValuesCommand}" Margin="0,0,0,4"/>
+                    <TextBlock Style="{StaticResource HintText}" Text="{Binding [OneTime_UpdateHint], Source={x:Static lib:TranslationProvider.Instance}}"/>
+                    <Border Background="{StaticResource SecondaryBgBrush}" CornerRadius="8" Padding="14" Margin="0,16,0,0"
                             BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1">
                         <StackPanel>
-                            <TextBlock Text="Сравнение: те же свойства с Mode=OneWay" FontWeight="SemiBold"
-                                       Foreground="{StaticResource WarningBrush}" Margin="0,0,0,10"/>
-                            <Label Content="Текст (OneWay):"/>
-                            <TextBlock Text="{Binding InitialText, Mode=OneWay}"
-                                       Style="{StaticResource ValueDisplay}" Margin="0,0,0,6"/>
-                            <Label Content="Дата (OneWay):"/>
-                            <TextBlock Text="{Binding InitialDate, Mode=OneWay}"
-                                       Style="{StaticResource ValueDisplay}" Margin="0,0,0,6"/>
-                            <Label Content="Число (OneWay):"/>
-                            <TextBlock Text="{Binding InitialValue, Mode=OneWay, StringFormat=F1}"
-                                       Style="{StaticResource ValueDisplay}" Margin="0,0,0,6"/>
-                            <TextBlock Style="{StaticResource HintText}"
-                                       Text="Эти поля обновляются при нажатии кнопки, т.к. используют OneWay"/>
+                            <TextBlock Text="{Binding [OneTime_CompareBlock], Source={x:Static lib:TranslationProvider.Instance}}" FontWeight="SemiBold" Foreground="{StaticResource WarningBrush}" Margin="0,0,0,10"/>
+                            <Label Content="{Binding [OneTime_TextOneWayLabel], Source={x:Static lib:TranslationProvider.Instance}}"/>
+                            <TextBlock Text="{Binding InitialText, Mode=OneWay}" Style="{StaticResource ValueDisplay}" Margin="0,0,0,6"/>
+                            <Label Content="{Binding [OneTime_DateOneWayLabel], Source={x:Static lib:TranslationProvider.Instance}}"/>
+                            <TextBlock Text="{Binding InitialDate, Mode=OneWay}" Style="{StaticResource ValueDisplay}" Margin="0,0,0,6"/>
+                            <Label Content="{Binding [OneTime_NumberOneWayLabel], Source={x:Static lib:TranslationProvider.Instance}}"/>
+                            <TextBlock Text="{Binding InitialValue, Mode=OneWay, StringFormat=F1}" Style="{StaticResource ValueDisplay}" Margin="0,0,0,6"/>
+                            <TextBlock Style="{StaticResource HintText}" Text="{Binding [OneTime_OneWayHint], Source={x:Static lib:TranslationProvider.Instance}}"/>
                         </StackPanel>
                     </Border>
                 </StackPanel>

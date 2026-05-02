@@ -1,29 +1,62 @@
+using System.Collections.ObjectModel;
+using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
+using LocalizationLib;
 
 namespace ЛР_1.ViewModels
 {
     /// <summary>
-    /// ViewModel главного окна приложения (ветка CommunityToolkit.Mvvm).
-    /// 
-    /// Класс помечен как partial — это ОБЯЗАТЕЛЬНО при использовании атрибутов
-    /// [ObservableProperty], т.к. генератор кода (source generator) создаёт
-    /// вторую «половину» класса с публичными свойствами.
+    /// ViewModel главного окна (ветка LR_2/external-library).
+    ///
+    /// Использует TranslationProvider из внешней библиотеки LocalizationLib.
+    /// Подход идентичен RESX-ветке по механизму (INotifyPropertyChanged + индексатор),
+    /// но переводы хранятся в отдельной DLL-сборке, а не в .resx-файлах.
     /// </summary>
     public partial class MainViewModel : ViewModelBase
     {
-        /// <summary>
-        /// Приватное поле для заголовка окна.
-        /// 
-        /// Атрибут [ObservableProperty] автоматически генерирует публичное свойство «Title»:
-        ///   public string Title
-        ///   {
-        ///       get => _title;
-        ///       set => SetProperty(ref _title, value);  // с вызовом PropertyChanged
-        ///   }
-        /// 
-        /// Имя свойства формируется из имени поля: _title → Title (убирается _ и первая буква заглавная).
-        /// </summary>
+        public ObservableCollection<LanguageItem> AvailableLanguages { get; } = new()
+        {
+            new LanguageItem("ru", "🇷🇺 Русский"),
+            new LanguageItem("en", "🇬🇧 English"),
+        };
+
         [ObservableProperty]
-        private string _title = "ЛР-1 — Привязки данных и триггеры WPF";
+        private LanguageItem _selectedLanguage;
+
+        public MainViewModel()
+        {
+            _selectedLanguage = AvailableLanguages[0];
+        }
+
+        partial void OnSelectedLanguageChanged(LanguageItem value)
+        {
+            if (value is null) return;
+
+            TranslationProvider.Instance.SetLanguage(value.CultureName);
+
+            // Локализованный MessageBox — строки из внешней библиотеки
+            var tp = TranslationProvider.Instance;
+            string langName = value.CultureName == "ru"
+                ? tp["Lang_Russian"]
+                : tp["Lang_English"];
+
+            MessageBox.Show(
+                tp["Msg_LangChanged"] + langName,
+                tp["Msg_LangChangedTitle"],
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+        }
+    }
+
+    public class LanguageItem
+    {
+        public string CultureName { get; }
+        public string DisplayName { get; }
+        public LanguageItem(string cultureName, string displayName)
+        {
+            CultureName = cultureName;
+            DisplayName = displayName;
+        }
+        public override string ToString() => DisplayName;
     }
 }
