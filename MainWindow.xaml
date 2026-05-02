@@ -1,11 +1,10 @@
-<!-- 
-    Главное окно приложения.
-    Содержит TabControl с пятью вкладками, каждая из которых
-    вынесена в отдельный UserControl (в папке Views/).
-    
-    Title привязан к свойству Title в MainViewModel (Mode=OneWay по умолчанию для TextBlock).
-    DataContext устанавливается в MainWindow.xaml.cs (code-behind).
-    Background берётся из словаря ресурсов Styles/Colors.xaml.
+<!--
+    Главное окно (ветка LR_2/xaml-resource-dictionary).
+
+    Ключевое отличие от RESX-ветки:
+    - Вместо {Binding [...], Source={x:Static loc:...}} используется {DynamicResource КлючРесурса}
+    - DynamicResource автоматически обновляется при замене словаря в MergedDictionaries
+    - Код привязки значительно короче и читабельнее
 -->
 <Window x:Class="ЛР_1.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -14,36 +13,51 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:views="clr-namespace:ЛР_1.Views"
         mc:Ignorable="d"
-        Title="{Binding Title}"
+        Title="{DynamicResource AppTitle}"
         Height="750" Width="1100"
         MinHeight="600" MinWidth="900"
         Background="{StaticResource PrimaryBgBrush}"
         WindowStartupLocation="CenterScreen">
 
-    <!-- TabControl с пятью вкладками — по одной на каждый тип привязки + триггеры.
-         Каждая вкладка (TabItem) содержит отдельный UserControl.
-         Это выполняет требование задачи: «Содержимое каждой вкладки
-         должно быть вынесено в отдельный элемент». -->
-    <TabControl>
-        <!-- Вкладка a: Привязка по умолчанию (Default) -->
-        <TabItem Header="📋 Привязка по умолчанию">
-            <views:DefaultBindingView/>
-        </TabItem>
-        <!-- Вкладка b: Двухсторонняя привязка (TwoWay) -->
-        <TabItem Header="🔄 Двухсторонняя привязка">
-            <views:TwoWayBindingView/>
-        </TabItem>
-        <!-- Вкладка c: Одноразовая привязка (OneTime) -->
-        <TabItem Header="🔒 Одноразовая привязка">
-            <views:OneTimeBindingView/>
-        </TabItem>
-        <!-- Вкладка d: Односторонние привязки (OneWay / OneWayToSource) -->
-        <TabItem Header="➡️ Односторонние привязки">
-            <views:OneWayBindingsView/>
-        </TabItem>
-        <!-- Вкладка e: Триггеры WPF -->
-        <TabItem Header="⚡ Триггеры">
-            <views:TriggersView/>
-        </TabItem>
-    </TabControl>
+    <DockPanel>
+        <!-- Панель выбора языка -->
+        <Border DockPanel.Dock="Top"
+                Background="{StaticResource SecondaryBgBrush}"
+                BorderBrush="{StaticResource CardBorderBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="16,6">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center">
+                <TextBlock Text="{DynamicResource LangLabel}"
+                           VerticalAlignment="Center"
+                           Margin="0,0,8,0"
+                           Foreground="{StaticResource SubtitleBrush}"/>
+                <ComboBox ItemsSource="{Binding AvailableLanguages}"
+                          SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                          DisplayMemberPath="DisplayName"
+                          MinWidth="130"
+                          VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- TabControl с локализованными заголовками вкладок -->
+        <TabControl>
+            <TabItem Header="{DynamicResource Tab_Default}">
+                <views:DefaultBindingView/>
+            </TabItem>
+            <TabItem Header="{DynamicResource Tab_TwoWay}">
+                <views:TwoWayBindingView/>
+            </TabItem>
+            <TabItem Header="{DynamicResource Tab_OneTime}">
+                <views:OneTimeBindingView/>
+            </TabItem>
+            <TabItem Header="{DynamicResource Tab_OneWay}">
+                <views:OneWayBindingsView/>
+            </TabItem>
+            <TabItem Header="{DynamicResource Tab_Triggers}">
+                <views:TriggersView/>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
 </Window>

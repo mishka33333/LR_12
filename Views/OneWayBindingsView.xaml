@@ -1,7 +1,6 @@
 <!--
-    Вкладка «Односторонние привязки».
-    OneWay: данные от источника к цели (ViewModel → UI).
-    OneWayToSource: данные от цели к источнику (UI → ViewModel).
+    OneWayBindingsView (ветка LR_2/xaml-resource-dictionary).
+    Все статические тексты локализованы через {DynamicResource}.
 -->
 <UserControl x:Class="ЛР_1.Views.OneWayBindingsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -14,67 +13,46 @@
 
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="4">
         <StackPanel>
-            <TextBlock Style="{StaticResource SectionTitle}" Text="Односторонние привязки"/>
-            <TextBlock Style="{StaticResource SectionSubtitle}"
-                       Text="OneWay — данные идут только от источника к цели. OneWayToSource — только от цели к источнику."/>
+            <TextBlock Style="{StaticResource SectionTitle}" Text="{DynamicResource OneWay_Title}"/>
+            <TextBlock Style="{StaticResource SectionSubtitle}" Text="{DynamicResource OneWay_Subtitle}"/>
 
-            <!-- OneWay через ElementName: Slider → TextBlock/TextBox -->
-            <GroupBox Header="🔗 OneWay — Прямая привязка (ElementName)">
+            <GroupBox Header="{DynamicResource OneWay_DirectGroup}">
                 <StackPanel>
-                    <Label Content="Источник — Slider:"/>
+                    <Label Content="{DynamicResource OneWay_SliderLabel}"/>
                     <Slider x:Name="owSlider" Minimum="0" Maximum="100" Value="30" Margin="0,4,0,6"/>
-
-                    <!-- OneWay: TextBlock отображает значение Slider -->
-                    <Label Content="TextBlock (OneWay ← Slider):"/>
+                    <Label Content="{DynamicResource OneWay_TextBlockLabel}"/>
                     <TextBlock Text="{Binding Value, ElementName=owSlider, Mode=OneWay, StringFormat=F1}"
                                Style="{StaticResource ValueDisplay}" Margin="0,0,0,6"/>
-
-                    <!-- OneWay в TextBox: ввод текста НЕ изменит Slider -->
-                    <Label Content="TextBox (OneWay ← Slider) — редактирование не влияет на Slider:"/>
+                    <Label Content="{DynamicResource OneWay_TextBoxLabel}"/>
                     <TextBox Text="{Binding Value, ElementName=owSlider, Mode=OneWay, StringFormat=F0}"
                              Margin="0,0,0,4"/>
-                    <TextBlock Style="{StaticResource HintText}"
-                               Text="TextBox получает значение из Slider, но ввод текста не изменяет Slider"/>
+                    <TextBlock Style="{StaticResource HintText}" Text="{DynamicResource OneWay_TextBoxHint}"/>
                 </StackPanel>
             </GroupBox>
 
-            <!-- OneWay через ViewModel: счётчик -->
-            <GroupBox Header="📦 OneWay — Привязка через ViewModel">
+            <GroupBox Header="{DynamicResource OneWay_VmGroup}">
                 <StackPanel>
-                    <!-- IncrementCommand увеличивает Counter в VM -->
-                    <Button Content="➕ Увеличить счётчик"
+                    <Button Content="{DynamicResource OneWay_IncrementButton}"
                             Command="{Binding IncrementCommand}" Margin="0,0,0,8"/>
-
-                    <!-- CounterDisplay — вычисляемое свойство, OneWay -->
                     <TextBlock Text="{Binding CounterDisplay, Mode=OneWay}"
                                Style="{StaticResource ValueDisplay}" Margin="0,0,0,6"/>
-
                     <ProgressBar Value="{Binding Counter, Mode=OneWay}" Maximum="20" Margin="0,0,0,4"/>
-                    <TextBlock Style="{StaticResource HintText}"
-                               Text="Кнопка обновляет ViewModel → UI обновляется (OneWay)"/>
+                    <TextBlock Style="{StaticResource HintText}" Text="{DynamicResource OneWay_VmHint}"/>
                 </StackPanel>
             </GroupBox>
 
-            <!-- OneWayToSource: данные идут ТОЛЬКО из UI в ViewModel -->
-            <GroupBox Header="📦 OneWayToSource — Привязка через ViewModel">
+            <GroupBox Header="{DynamicResource OneWay_ToSourceGroup}">
                 <StackPanel>
-                    <!-- Mode=OneWayToSource: ввод обновляет VM.SourceText,
-                         но изменения VM.SourceText НЕ отображаются в TextBox -->
-                    <Label Content="TextBox с Mode=OneWayToSource (UI → ViewModel):"/>
+                    <Label Content="{DynamicResource OneWay_ToSourceLabel}"/>
                     <TextBox Text="{Binding SourceText, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}"
                              Margin="0,0,0,8"/>
-
-                    <!-- DisplayInfo обновляется в VM при изменении SourceText -->
-                    <Label Content="Текущее значение ViewModel.SourceText:"/>
+                    <Label Content="{DynamicResource OneWay_DisplayInfoLabel}"/>
                     <TextBlock Text="{Binding DisplayInfo, Mode=OneWay}"
                                Style="{StaticResource ValueDisplay}" Margin="0,0,0,8"/>
-
-                    <!-- Кнопка меняет SourceText из VM, но TextBox НЕ обновится -->
-                    <Button Content="📝 Установить значение из ViewModel"
+                    <Button Content="{DynamicResource OneWay_SetFromVmButton}"
                             Command="{Binding SetSourceTextCommand}"
                             Style="{StaticResource SecondaryButton}" Margin="0,0,0,4"/>
-                    <TextBlock Style="{StaticResource HintText}"
-                               Text="Кнопка меняет VM.SourceText, но TextBox НЕ обновится (OneWayToSource: только UI→VM)"/>
+                    <TextBlock Style="{StaticResource HintText}" Text="{DynamicResource OneWay_ToSourceHint}"/>
                 </StackPanel>
             </GroupBox>
         </StackPanel>

@@ -1,11 +1,6 @@
 <!--
-    Вкладка «Триггеры WPF».
-    Демонстрирует 5 типов триггеров:
-    1. Property Trigger (Trigger) — реагирует на свойства элемента
-    2. DataTrigger — реагирует на привязанные данные (ViewModel)
-    3. MultiTrigger — несколько условий на свойствах элемента (AND)
-    4. MultiDataTrigger — несколько условий на данных (AND)
-    5. EventTrigger — запускает анимацию при событии
+    TriggersView (ветка LR_2/xaml-resource-dictionary).
+    Все статические тексты локализованы через {DynamicResource}.
 -->
 <UserControl x:Class="ЛР_1.Views.TriggersView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -18,30 +13,23 @@
 
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="4">
         <StackPanel>
-            <TextBlock Style="{StaticResource SectionTitle}" Text="Триггеры WPF"/>
-            <TextBlock Style="{StaticResource SectionSubtitle}"
-                       Text="Демонстрация различных типов триггеров: Property Trigger, DataTrigger, MultiTrigger, MultiDataTrigger, EventTrigger."/>
+            <TextBlock Style="{StaticResource SectionTitle}" Text="{DynamicResource Triggers_Title}"/>
+            <TextBlock Style="{StaticResource SectionSubtitle}" Text="{DynamicResource Triggers_Subtitle}"/>
 
-            <!-- ========== 1. PROPERTY TRIGGER ========== -->
-            <!-- Trigger — срабатывает при изменении свойства САМОГО элемента
-                 (IsMouseOver, IsFocused, IsChecked и т.д.) -->
-            <GroupBox Header="1️⃣ Property Trigger (Trigger)">
+            <!-- 1. PROPERTY TRIGGER -->
+            <GroupBox Header="{DynamicResource Triggers_PropGroup}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource HintText}" Margin="0,0,0,10"
-                               Text="Срабатывает при изменении свойства элемента (IsMouseOver, IsFocused и т.д.)"/>
-
+                               Text="{DynamicResource Triggers_PropHint}"/>
                     <WrapPanel>
-                        <!-- Border с Trigger на IsMouseOver:
-                             при наведении мыши меняется Background и BorderBrush -->
                         <Border Width="180" Height="60" CornerRadius="10" Margin="0,0,10,10"
-                                VerticalAlignment="Center" HorizontalAlignment="Left">
+                                VerticalAlignment="Center">
                             <Border.Style>
                                 <Style TargetType="Border">
                                     <Setter Property="Background" Value="{StaticResource CardBgBrush}"/>
                                     <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}"/>
                                     <Setter Property="BorderThickness" Value="1"/>
                                     <Style.Triggers>
-                                        <!-- Property Trigger: свойство элемента IsMouseOver=True -->
                                         <Trigger Property="IsMouseOver" Value="True">
                                             <Setter Property="Background" Value="{StaticResource AccentGradient}"/>
                                             <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
@@ -49,21 +37,17 @@
                                     </Style.Triggers>
                                 </Style>
                             </Border.Style>
-                            <TextBlock Text="Наведите мышь" HorizontalAlignment="Center"
-                                       VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBlock Text="{DynamicResource Triggers_HoverMe}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold"/>
                         </Border>
-
-                        <!-- TextBox с Trigger на IsFocused: при фокусе меняется фон -->
                         <TextBox Width="200" Margin="0,0,10,10">
                             <TextBox.Style>
                                 <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
-                                    <Setter Property="Text" Value="Кликните для фокуса"/>
+                                    <Setter Property="Text" Value="{DynamicResource Triggers_ClickFocus}"/>
                                     <Style.Triggers>
                                         <Trigger Property="IsFocused" Value="True">
                                             <Setter Property="Background">
-                                                <Setter.Value>
-                                                    <SolidColorBrush Color="#1a1a3e"/>
-                                                </Setter.Value>
+                                                <Setter.Value><SolidColorBrush Color="#1a1a3e"/></Setter.Value>
                                             </Setter>
                                         </Trigger>
                                     </Style.Triggers>
@@ -71,105 +55,75 @@
                             </TextBox.Style>
                         </TextBox>
                     </WrapPanel>
-
-                    <TextBlock Style="{StaticResource HintText}"
-                               Text="Trigger: Property=&quot;IsMouseOver&quot; Value=&quot;True&quot; → меняет Background"/>
+                    <TextBlock Style="{StaticResource HintText}" Text="{DynamicResource Triggers_PropTriggerHint}"/>
                 </StackPanel>
             </GroupBox>
 
-            <!-- ========== 2. DATA TRIGGER ========== -->
-            <!-- DataTrigger — срабатывает при определённом значении привязанного свойства -->
-            <GroupBox Header="2️⃣ DataTrigger">
+            <!-- 2. DATA TRIGGER -->
+            <GroupBox Header="{DynamicResource Triggers_DataGroup}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource HintText}" Margin="0,0,0,10"
-                               Text="Срабатывает при определённом значении привязанного свойства ViewModel."/>
-
-                    <!-- Кнопки меняют Status в ViewModel через SetStatusCommand -->
-                    <Label Content="Выберите статус:"/>
+                               Text="{DynamicResource Triggers_DataHint}"/>
+                    <Label Content="{DynamicResource Triggers_SelectStatus}"/>
                     <WrapPanel Margin="0,4,0,10">
-                        <Button Content="Норма" Margin="0,0,8,0"
+                        <Button Content="{DynamicResource Triggers_StatusNormal}" Margin="0,0,8,0"
                                 Command="{Binding SetStatusCommand}" CommandParameter="Норма"
                                 Style="{StaticResource SecondaryButton}"/>
-                        <Button Content="Внимание" Margin="0,0,8,0"
+                        <Button Content="{DynamicResource Triggers_StatusWarning}" Margin="0,0,8,0"
                                 Command="{Binding SetStatusCommand}" CommandParameter="Внимание"
                                 Style="{StaticResource SecondaryButton}"/>
-                        <Button Content="Ошибка" Margin="0,0,8,0"
+                        <Button Content="{DynamicResource Triggers_StatusError}" Margin="0,0,8,0"
                                 Command="{Binding SetStatusCommand}" CommandParameter="Ошибка"
                                 Style="{StaticResource SecondaryButton}"/>
                     </WrapPanel>
-
-                    <!-- DataTrigger меняет фон Border в зависимости от VM.Status -->
                     <Border CornerRadius="10" Padding="16,12" Margin="0,0,0,6">
                         <Border.Style>
                             <Style TargetType="Border">
                                 <Setter Property="Background" Value="{StaticResource CardBgBrush}"/>
                                 <Style.Triggers>
-                                    <!-- Зелёный фон при Status="Норма" -->
                                     <DataTrigger Binding="{Binding Status}" Value="Норма">
-                                        <Setter Property="Background">
-                                            <Setter.Value>
-                                                <SolidColorBrush Color="#0d3320"/>
-                                            </Setter.Value>
-                                        </Setter>
+                                        <Setter Property="Background"><Setter.Value><SolidColorBrush Color="#0d3320"/></Setter.Value></Setter>
                                     </DataTrigger>
-                                    <!-- Жёлтый фон при Status="Внимание" -->
                                     <DataTrigger Binding="{Binding Status}" Value="Внимание">
-                                        <Setter Property="Background">
-                                            <Setter.Value>
-                                                <SolidColorBrush Color="#332b00"/>
-                                            </Setter.Value>
-                                        </Setter>
+                                        <Setter Property="Background"><Setter.Value><SolidColorBrush Color="#332b00"/></Setter.Value></Setter>
                                     </DataTrigger>
-                                    <!-- Красный фон при Status="Ошибка" -->
                                     <DataTrigger Binding="{Binding Status}" Value="Ошибка">
-                                        <Setter Property="Background">
-                                            <Setter.Value>
-                                                <SolidColorBrush Color="#330d0d"/>
-                                            </Setter.Value>
-                                        </Setter>
+                                        <Setter Property="Background"><Setter.Value><SolidColorBrush Color="#330d0d"/></Setter.Value></Setter>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
                         </Border.Style>
-                        <StackPanel>
-                            <!-- DataTrigger также меняет цвет текста -->
-                            <TextBlock FontWeight="SemiBold" FontSize="16">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
-                                        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Status}" Value="Норма">
-                                                <Setter Property="Foreground" Value="{StaticResource SuccessBrush}"/>
-                                            </DataTrigger>
-                                            <DataTrigger Binding="{Binding Status}" Value="Внимание">
-                                                <Setter Property="Foreground" Value="{StaticResource WarningBrush}"/>
-                                            </DataTrigger>
-                                            <DataTrigger Binding="{Binding Status}" Value="Ошибка">
-                                                <Setter Property="Foreground" Value="{StaticResource ErrorBrush}"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                                <Run Text="Статус: "/><Run Text="{Binding Status, Mode=OneWay}"/>
-                            </TextBlock>
-                        </StackPanel>
+                        <TextBlock FontWeight="SemiBold" FontSize="16">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                                    <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Status}" Value="Норма">
+                                            <Setter Property="Foreground" Value="{StaticResource SuccessBrush}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Status}" Value="Внимание">
+                                            <Setter Property="Foreground" Value="{StaticResource WarningBrush}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Status}" Value="Ошибка">
+                                            <Setter Property="Foreground" Value="{StaticResource ErrorBrush}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                            <Run Text="{DynamicResource Triggers_StatusPrefix}"/>
+                            <Run Text="{Binding Status, Mode=OneWay}"/>
+                        </TextBlock>
                     </Border>
-
-                    <TextBlock Style="{StaticResource HintText}"
-                               Text="DataTrigger: Binding=&quot;{Binding Status}&quot; Value=&quot;Ошибка&quot; → красный фон"/>
+                    <TextBlock Style="{StaticResource HintText}" Text="{DynamicResource Triggers_DataTriggerHint}"/>
                 </StackPanel>
             </GroupBox>
 
-            <!-- ========== 3. MULTI TRIGGER ========== -->
-            <!-- MultiTrigger — срабатывает когда ВСЕ условия на свойствах элемента TRUE -->
-            <GroupBox Header="3️⃣ MultiTrigger">
+            <!-- 3. MULTI TRIGGER -->
+            <GroupBox Header="{DynamicResource Triggers_MultiGroup}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource HintText}" Margin="0,0,0,10"
-                               Text="Срабатывает когда ВСЕ условия на свойствах элемента выполнены одновременно."/>
-
-                    <!-- MultiTrigger: IsMouseOver=True AND IsFocused=True одновременно -->
-                    <Border Height="60" CornerRadius="10" Margin="0,0,0,10"
-                            VerticalAlignment="Center" Cursor="Hand">
+                               Text="{DynamicResource Triggers_MultiHint}"/>
+                    <Border Height="60" CornerRadius="10" Margin="0,0,0,10" Cursor="Hand">
                         <Border.Style>
                             <Style TargetType="Border">
                                 <Setter Property="Background" Value="{StaticResource CardBgBrush}"/>
@@ -178,7 +132,6 @@
                                 <Style.Triggers>
                                     <MultiTrigger>
                                         <MultiTrigger.Conditions>
-                                            <!-- Оба условия должны быть True одновременно -->
                                             <Condition Property="IsMouseOver" Value="True"/>
                                             <Condition Property="IsFocused" Value="True"/>
                                         </MultiTrigger.Conditions>
@@ -188,32 +141,24 @@
                                 </Style.Triggers>
                             </Style>
                         </Border.Style>
-                        <TextBlock Text="Кликните (фокус) И наведите мышь одновременно"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center"
-                                   FontWeight="SemiBold"/>
+                        <TextBlock Text="{DynamicResource Triggers_ClickAndHover}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold"/>
                     </Border>
-
-                    <TextBlock Style="{StaticResource HintText}"
-                               Text="MultiTrigger: IsMouseOver=True AND IsFocused=True → градиент (кликните по панели, затем наведите)"/>
+                    <TextBlock Style="{StaticResource HintText}" Text="{DynamicResource Triggers_MultiTriggerHint}"/>
                 </StackPanel>
             </GroupBox>
 
-            <!-- ========== 4. MULTI DATA TRIGGER ========== -->
-            <!-- MultiDataTrigger — как MultiTrigger, но условия на привязанных данных -->
-            <GroupBox Header="4️⃣ MultiDataTrigger">
+            <!-- 4. MULTI DATA TRIGGER -->
+            <GroupBox Header="{DynamicResource Triggers_MultiDataGroup}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource HintText}" Margin="0,0,0,10"
-                               Text="Срабатывает когда несколько условий на привязанных данных выполнены одновременно."/>
-
-                    <!-- Два CheckBox управляют свойствами VM -->
+                               Text="{DynamicResource Triggers_MultiDataHint}"/>
                     <WrapPanel Margin="0,0,0,10">
-                        <CheckBox Content="Активен (IsActive)" IsChecked="{Binding IsActive}"
-                                  Margin="0,0,20,0"/>
-                        <CheckBox Content="Высокий приоритет (IsHighPriority)"
+                        <CheckBox Content="{DynamicResource Triggers_IsActive}"
+                                  IsChecked="{Binding IsActive}" Margin="0,0,20,0"/>
+                        <CheckBox Content="{DynamicResource Triggers_IsHighPriority}"
                                   IsChecked="{Binding IsHighPriority}"/>
                     </WrapPanel>
-
-                    <!-- MultiDataTrigger: IsActive=True AND IsHighPriority=True -->
                     <Border CornerRadius="10" Padding="16,12" Margin="0,0,0,6">
                         <Border.Style>
                             <Style TargetType="Border">
@@ -226,7 +171,6 @@
                                             <Condition Binding="{Binding IsActive}" Value="True"/>
                                             <Condition Binding="{Binding IsHighPriority}" Value="True"/>
                                         </MultiDataTrigger.Conditions>
-                                        <!-- Красно-оранжевый градиент при обоих условиях -->
                                         <Setter Property="Background">
                                             <Setter.Value>
                                                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
@@ -243,14 +187,14 @@
                         <TextBlock FontWeight="SemiBold" HorizontalAlignment="Center">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
-                                    <Setter Property="Text" Value="Включите оба флажка"/>
+                                    <Setter Property="Text" Value="{DynamicResource Triggers_EnableBoth}"/>
                                     <Style.Triggers>
                                         <MultiDataTrigger>
                                             <MultiDataTrigger.Conditions>
                                                 <Condition Binding="{Binding IsActive}" Value="True"/>
                                                 <Condition Binding="{Binding IsHighPriority}" Value="True"/>
                                             </MultiDataTrigger.Conditions>
-                                            <Setter Property="Text" Value="⚠ КРИТИЧЕСКАЯ ЗАДАЧА ⚠"/>
+                                            <Setter Property="Text" Value="{DynamicResource Triggers_Critical}"/>
                                             <Setter Property="Foreground" Value="White"/>
                                         </MultiDataTrigger>
                                     </Style.Triggers>
@@ -258,63 +202,46 @@
                             </TextBlock.Style>
                         </TextBlock>
                     </Border>
-
-                    <TextBlock Style="{StaticResource HintText}"
-                               Text="MultiDataTrigger: IsActive=True AND IsHighPriority=True → красно-оранжевый градиент"/>
+                    <TextBlock Style="{StaticResource HintText}" Text="{DynamicResource Triggers_MultiDataTriggerHint}"/>
                 </StackPanel>
             </GroupBox>
 
-            <!-- ========== 5. EVENT TRIGGER ========== -->
-            <!-- EventTrigger — запускает анимацию (Storyboard) при событии -->
-            <GroupBox Header="5️⃣ EventTrigger">
+            <!-- 5. EVENT TRIGGER -->
+            <GroupBox Header="{DynamicResource Triggers_EventGroup}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource HintText}" Margin="0,0,0,10"
-                               Text="Запускает анимацию при возникновении события (MouseEnter, Loaded, Click и т.д.)"/>
-
-                    <!-- EventTrigger на MouseEnter/MouseLeave: анимация масштабирования -->
+                               Text="{DynamicResource Triggers_EventHint}"/>
                     <Border x:Name="animBorder" Height="60" CornerRadius="10"
                             Background="{StaticResource AccentGradient}"
                             RenderTransformOrigin="0.5,0.5" Margin="0,0,0,10">
-                        <Border.RenderTransform>
-                            <ScaleTransform ScaleX="1" ScaleY="1"/>
-                        </Border.RenderTransform>
+                        <Border.RenderTransform><ScaleTransform ScaleX="1" ScaleY="1"/></Border.RenderTransform>
                         <Border.Triggers>
-                            <!-- При наведении мыши — увеличиваем масштаб до 1.05 -->
                             <EventTrigger RoutedEvent="MouseEnter">
                                 <BeginStoryboard>
                                     <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
-                                                         To="1.05" Duration="0:0:0.2"/>
-                                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
-                                                         To="1.05" Duration="0:0:0.2"/>
+                                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX" To="1.05" Duration="0:0:0.2"/>
+                                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY" To="1.05" Duration="0:0:0.2"/>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </EventTrigger>
-                            <!-- При уходе мыши — возвращаем масштаб к 1.0 -->
                             <EventTrigger RoutedEvent="MouseLeave">
                                 <BeginStoryboard>
                                     <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
-                                                         To="1.0" Duration="0:0:0.2"/>
-                                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
-                                                         To="1.0" Duration="0:0:0.2"/>
+                                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX" To="1.0" Duration="0:0:0.2"/>
+                                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY" To="1.0" Duration="0:0:0.2"/>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </EventTrigger>
                         </Border.Triggers>
-                        <TextBlock Text="Наведите мышь — анимация масштабирования"
+                        <TextBlock Text="{DynamicResource Triggers_HoverScale}"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"
                                    FontWeight="SemiBold" Foreground="White"/>
                     </Border>
-
-                    <!-- EventTrigger на Loaded: бесконечная пульсирующая анимация цвета -->
-                    <Border Height="50" CornerRadius="10" Margin="0,0,0,10"
-                            RenderTransformOrigin="0.5,0.5">
+                    <Border Height="50" CornerRadius="10" Margin="0,0,0,10">
                         <Border.Background>
                             <SolidColorBrush x:Name="pulseBrush" Color="{StaticResource AccentColor}"/>
                         </Border.Background>
                         <Border.Triggers>
-                            <!-- При загрузке элемента — запуск бесконечной анимации -->
                             <EventTrigger RoutedEvent="Loaded">
                                 <BeginStoryboard>
                                     <Storyboard RepeatBehavior="Forever" AutoReverse="True">
@@ -327,13 +254,11 @@
                                 </BeginStoryboard>
                             </EventTrigger>
                         </Border.Triggers>
-                        <TextBlock Text="Пульсирующая анимация (EventTrigger на Loaded)"
+                        <TextBlock Text="{DynamicResource Triggers_PulseAnim}"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"
                                    FontWeight="SemiBold" Foreground="White"/>
                     </Border>
-
-                    <TextBlock Style="{StaticResource HintText}"
-                               Text="EventTrigger: RoutedEvent=&quot;MouseEnter&quot; → Storyboard с DoubleAnimation"/>
+                    <TextBlock Style="{StaticResource HintText}" Text="{DynamicResource Triggers_EventTriggerHint}"/>
                 </StackPanel>
             </GroupBox>
         </StackPanel>

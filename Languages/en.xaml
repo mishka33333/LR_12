@@ -1,0 +1,136 @@
+<!--
+    Словарь ресурсов XAML — английский язык.
+    Ключи (x:Key) идентичны файлу ru.xaml.
+    При смене языка этот файл загружается и заменяет ru.xaml в MergedDictionaries.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Main window -->
+    <sys:String x:Key="AppTitle">LW-1 — WPF Data Bindings and Triggers</sys:String>
+    <sys:String x:Key="LangLabel">Language:</sys:String>
+
+    <!-- Tabs -->
+    <sys:String x:Key="Tab_Default">📋 Default Binding</sys:String>
+    <sys:String x:Key="Tab_TwoWay">🔄 Two-Way Binding</sys:String>
+    <sys:String x:Key="Tab_OneTime">🔒 One-Time Binding</sys:String>
+    <sys:String x:Key="Tab_OneWay">➡️ One-Way Bindings</sys:String>
+    <sys:String x:Key="Tab_Triggers">⚡ Triggers</sys:String>
+
+    <!-- DefaultBindingView -->
+    <sys:String x:Key="Default_Title">Default Binding</sys:String>
+    <sys:String x:Key="Default_Subtitle">Binding mode depends on the property: TextBox.Text → TwoWay, TextBlock.Text → OneWay, Slider.Value → TwoWay.</sys:String>
+    <sys:String x:Key="Default_DirectGroup">🔗 Direct Binding (ElementName)</sys:String>
+    <sys:String x:Key="Default_EnterText">Enter text (TextBox → TextBlock):</sys:String>
+    <sys:String x:Key="Default_TextPlaceholder">Type here...</sys:String>
+    <sys:String x:Key="Default_MoveSlider">Move the slider (Slider → ProgressBar):</sys:String>
+    <sys:String x:Key="Default_Value">Value: </sys:String>
+    <sys:String x:Key="Default_CheckboxLabel">Checkbox controls visibility (CheckBox → Border):</sys:String>
+    <sys:String x:Key="Default_ShowPanel">Show panel</sys:String>
+    <sys:String x:Key="Default_PanelVisible">This panel is visible when the checkbox is checked</sys:String>
+    <sys:String x:Key="Default_VmGroup">📦 Binding via ViewModel</sys:String>
+    <sys:String x:Key="Default_UserNameLabel">User name (TextBox → ViewModel → TextBlock):</sys:String>
+    <sys:String x:Key="Default_UserNameHint">TextBox.Text defaults to TwoWay; TextBlock.Text defaults to OneWay</sys:String>
+    <sys:String x:Key="Default_SliderVmLabel">Slider (Slider → ViewModel → ProgressBar):</sys:String>
+    <sys:String x:Key="Default_VmSliderPrefix">VM.SliderValue = </sys:String>
+    <sys:String x:Key="Default_VisibilityLabel">Visibility via ViewModel:</sys:String>
+    <sys:String x:Key="Default_VisibilityPanel">Visibility is bound to ViewModel.IsVisible</sys:String>
+
+    <!-- TwoWayBindingView -->
+    <sys:String x:Key="TwoWay_Title">Two-Way Binding (TwoWay)</sys:String>
+    <sys:String x:Key="TwoWay_Subtitle">Changes in UI update the source, and vice versa. Both directions are synchronized.</sys:String>
+    <sys:String x:Key="TwoWay_DirectGroup">🔗 Direct Binding (ElementName)</sys:String>
+    <sys:String x:Key="TwoWay_FieldA">Field A (source):</sys:String>
+    <sys:String x:Key="TwoWay_FieldADefault">Enter text</sys:String>
+    <sys:String x:Key="TwoWay_FieldB">Field B (TwoWay to Field A):</sys:String>
+    <sys:String x:Key="TwoWay_BothSynced">Both fields are synchronized — change either one</sys:String>
+    <sys:String x:Key="TwoWay_SliderTextBox">Slider ↔ TextBox (TwoWay via ElementName):</sys:String>
+    <sys:String x:Key="TwoWay_SliderHint">Enter a number in TextBox or move the slider</sys:String>
+    <sys:String x:Key="TwoWay_VmGroup">📦 Binding via ViewModel</sys:String>
+    <sys:String x:Key="TwoWay_SyncLabel">Two TextBoxes bound TwoWay to the same VM.SyncText property:</sys:String>
+    <sys:String x:Key="TwoWay_SyncHint">Both fields are bound to SyncText — synchronized via ViewModel</sys:String>
+    <sys:String x:Key="TwoWay_NumericLabel">Slider ↔ TextBox via ViewModel (NumericValue):</sys:String>
+    <sys:String x:Key="TwoWay_NumericPrefix">VM.NumericValue = </sys:String>
+    <sys:String x:Key="TwoWay_ComboLabel">ComboBox ↔ ViewModel (SelectedColor):</sys:String>
+    <sys:String x:Key="TwoWay_SelectedColor">Selected color: </sys:String>
+
+    <!-- OneTimeBindingView -->
+    <sys:String x:Key="OneTime_Title">One-Time Binding (OneTime)</sys:String>
+    <sys:String x:Key="OneTime_Subtitle">Value is read once at initialization. Further source changes are NOT reflected in the UI.</sys:String>
+    <sys:String x:Key="OneTime_DirectGroup">🔗 Direct Binding (ElementName)</sys:String>
+    <sys:String x:Key="OneTime_SourceLabel">Source — TextBox (change the text):</sys:String>
+    <sys:String x:Key="OneTime_SourceDefault">Initial value</sys:String>
+    <sys:String x:Key="OneTime_OneTimeLabel">TextBlock with Mode=OneTime (does not update):</sys:String>
+    <sys:String x:Key="OneTime_OneTimeHint">Value was fixed at load time — TextBox changes are not reflected</sys:String>
+    <sys:String x:Key="OneTime_CompareLabel">Comparison — TextBlock with default binding:</sys:String>
+    <sys:String x:Key="OneTime_CompareHint">This TextBlock updates because it uses the default mode (OneWay)</sys:String>
+    <sys:String x:Key="OneTime_VmGroup">📦 Binding via ViewModel</sys:String>
+    <sys:String x:Key="OneTime_TextLabel">Text (OneTime):</sys:String>
+    <sys:String x:Key="OneTime_DateLabel">Date (OneTime):</sys:String>
+    <sys:String x:Key="OneTime_NumberLabel">Number (OneTime):</sys:String>
+    <sys:String x:Key="OneTime_UpdateButton">🔄 Update ViewModel values</sys:String>
+    <sys:String x:Key="OneTime_UpdateHint">Click the button — ViewModel will update, but OneTime bindings in the UI will NOT change!</sys:String>
+    <sys:String x:Key="OneTime_CompareBlock">Comparison: same properties with Mode=OneWay</sys:String>
+    <sys:String x:Key="OneTime_TextOneWayLabel">Text (OneWay):</sys:String>
+    <sys:String x:Key="OneTime_DateOneWayLabel">Date (OneWay):</sys:String>
+    <sys:String x:Key="OneTime_NumberOneWayLabel">Number (OneWay):</sys:String>
+    <sys:String x:Key="OneTime_OneWayHint">These fields update on button click because they use OneWay</sys:String>
+
+    <!-- OneWayBindingsView -->
+    <sys:String x:Key="OneWay_Title">One-Way Bindings</sys:String>
+    <sys:String x:Key="OneWay_Subtitle">OneWay — data flows only from source to target. OneWayToSource — only from target to source.</sys:String>
+    <sys:String x:Key="OneWay_DirectGroup">🔗 OneWay — Direct Binding (ElementName)</sys:String>
+    <sys:String x:Key="OneWay_SliderLabel">Source — Slider:</sys:String>
+    <sys:String x:Key="OneWay_TextBlockLabel">TextBlock (OneWay ← Slider):</sys:String>
+    <sys:String x:Key="OneWay_TextBoxLabel">TextBox (OneWay ← Slider) — editing does not affect the Slider:</sys:String>
+    <sys:String x:Key="OneWay_TextBoxHint">TextBox receives value from Slider, but text input does not change the Slider</sys:String>
+    <sys:String x:Key="OneWay_VmGroup">📦 OneWay — Binding via ViewModel</sys:String>
+    <sys:String x:Key="OneWay_IncrementButton">➕ Increment counter</sys:String>
+    <sys:String x:Key="OneWay_VmHint">Button updates ViewModel → UI updates (OneWay)</sys:String>
+    <sys:String x:Key="OneWay_ToSourceGroup">📦 OneWayToSource — Binding via ViewModel</sys:String>
+    <sys:String x:Key="OneWay_ToSourceLabel">TextBox with Mode=OneWayToSource (UI → ViewModel):</sys:String>
+    <sys:String x:Key="OneWay_DisplayInfoLabel">Current value of ViewModel.SourceText:</sys:String>
+    <sys:String x:Key="OneWay_SetFromVmButton">📝 Set value from ViewModel</sys:String>
+    <sys:String x:Key="OneWay_ToSourceHint">Button changes VM.SourceText, but TextBox will NOT update (OneWayToSource: UI→VM only)</sys:String>
+
+    <!-- TriggersView -->
+    <sys:String x:Key="Triggers_Title">WPF Triggers</sys:String>
+    <sys:String x:Key="Triggers_Subtitle">Demonstration of trigger types: Property Trigger, DataTrigger, MultiTrigger, MultiDataTrigger, EventTrigger.</sys:String>
+    <sys:String x:Key="Triggers_PropGroup">1️⃣ Property Trigger (Trigger)</sys:String>
+    <sys:String x:Key="Triggers_PropHint">Fires when an element's property changes (IsMouseOver, IsFocused, etc.)</sys:String>
+    <sys:String x:Key="Triggers_HoverMe">Hover your mouse</sys:String>
+    <sys:String x:Key="Triggers_ClickFocus">Click to focus</sys:String>
+    <sys:String x:Key="Triggers_PropTriggerHint">Trigger: Property="IsMouseOver" Value="True" → changes Background</sys:String>
+    <sys:String x:Key="Triggers_DataGroup">2️⃣ DataTrigger</sys:String>
+    <sys:String x:Key="Triggers_DataHint">Fires when a bound property reaches a specific value.</sys:String>
+    <sys:String x:Key="Triggers_SelectStatus">Select status:</sys:String>
+    <sys:String x:Key="Triggers_StatusNormal">Normal</sys:String>
+    <sys:String x:Key="Triggers_StatusWarning">Warning</sys:String>
+    <sys:String x:Key="Triggers_StatusError">Error</sys:String>
+    <sys:String x:Key="Triggers_StatusPrefix">Status: </sys:String>
+    <sys:String x:Key="Triggers_DataTriggerHint">DataTrigger: Binding="{Binding Status}" Value="Error" → red background</sys:String>
+    <sys:String x:Key="Triggers_MultiGroup">3️⃣ MultiTrigger</sys:String>
+    <sys:String x:Key="Triggers_MultiHint">Fires when ALL conditions on element properties are true simultaneously.</sys:String>
+    <sys:String x:Key="Triggers_ClickAndHover">Click (focus) AND hover simultaneously</sys:String>
+    <sys:String x:Key="Triggers_MultiTriggerHint">MultiTrigger: IsMouseOver=True AND IsFocused=True → gradient</sys:String>
+    <sys:String x:Key="Triggers_MultiDataGroup">4️⃣ MultiDataTrigger</sys:String>
+    <sys:String x:Key="Triggers_MultiDataHint">Fires when multiple conditions on bound data are true simultaneously.</sys:String>
+    <sys:String x:Key="Triggers_IsActive">Active (IsActive)</sys:String>
+    <sys:String x:Key="Triggers_IsHighPriority">High priority (IsHighPriority)</sys:String>
+    <sys:String x:Key="Triggers_EnableBoth">Enable both checkboxes</sys:String>
+    <sys:String x:Key="Triggers_Critical">⚠ CRITICAL TASK ⚠</sys:String>
+    <sys:String x:Key="Triggers_MultiDataTriggerHint">MultiDataTrigger: IsActive=True AND IsHighPriority=True → red-orange gradient</sys:String>
+    <sys:String x:Key="Triggers_EventGroup">5️⃣ EventTrigger</sys:String>
+    <sys:String x:Key="Triggers_EventHint">Starts an animation when an event fires (MouseEnter, Loaded, Click, etc.)</sys:String>
+    <sys:String x:Key="Triggers_HoverScale">Hover your mouse — scale animation</sys:String>
+    <sys:String x:Key="Triggers_PulseAnim">Pulse animation (EventTrigger on Loaded)</sys:String>
+    <sys:String x:Key="Triggers_EventTriggerHint">EventTrigger: RoutedEvent="MouseEnter" → Storyboard with DoubleAnimation</sys:String>
+
+    <!-- Messages -->
+    <sys:String x:Key="Msg_LangChanged">Interface language changed to: </sys:String>
+    <sys:String x:Key="Msg_LangChangedTitle">Language Changed</sys:String>
+    <sys:String x:Key="Lang_Russian">Russian</sys:String>
+    <sys:String x:Key="Lang_English">English</sys:String>
+
+</ResourceDictionary>
