@@ -24,7 +24,7 @@
                 <StackPanel>
                     <Label Content="{Binding [TwoWay_FieldA], Source={x:Static loc:LocalizationManager.Instance}}"/>
                     <TextBox x:Name="fieldA"
-                             Text="{Binding [TwoWay_FieldADefault], Source={x:Static loc:LocalizationManager.Instance}}"
+                             Text="{Binding [TwoWay_FieldADefault], Source={x:Static loc:LocalizationManager.Instance}, Mode=OneWay}"
                              Margin="0,0,0,6"/>
                     <Label Content="{Binding [TwoWay_FieldB], Source={x:Static loc:LocalizationManager.Instance}}"/>
                     <TextBox Text="{Binding Text, ElementName=fieldA, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"

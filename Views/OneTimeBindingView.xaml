@@ -24,7 +24,7 @@
                 <StackPanel>
                     <Label Content="{Binding [OneTime_SourceLabel], Source={x:Static loc:LocalizationManager.Instance}}"/>
                     <TextBox x:Name="oneTimeSource"
-                             Text="{Binding [OneTime_SourceDefault], Source={x:Static loc:LocalizationManager.Instance}}"
+                             Text="{Binding [OneTime_SourceDefault], Source={x:Static loc:LocalizationManager.Instance}, Mode=OneWay}"
                              Margin="0,0,0,6"/>
 
                     <Label Content="{Binding [OneTime_OneTimeLabel], Source={x:Static loc:LocalizationManager.Instance}}"/>

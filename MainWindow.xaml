@@ -40,7 +40,7 @@
                 <TextBlock Text="{Binding [LangLabel], Source={x:Static loc:LocalizationManager.Instance}}"
                            VerticalAlignment="Center"
                            Margin="0,0,8,0"
-                           Foreground="{StaticResource SubtitleBrush}"/>
+                           Foreground="{StaticResource TextDimBrush}"/>
                 <!-- ComboBox привязан TwoWay к MainViewModel.SelectedLanguage -->
                 <ComboBox ItemsSource="{Binding AvailableLanguages}"
                           SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"

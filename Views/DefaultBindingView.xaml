@@ -26,7 +26,7 @@
                 <StackPanel>
                     <Label Content="{Binding [Default_EnterText], Source={x:Static loc:LocalizationManager.Instance}}"/>
                     <TextBox x:Name="sourceTextBox"
-                             Text="{Binding [Default_TextPlaceholder], Source={x:Static loc:LocalizationManager.Instance}}"
+                             Text="{Binding [Default_TextPlaceholder], Source={x:Static loc:LocalizationManager.Instance}, Mode=OneWay}"
                              Margin="0,0,0,6"/>
                     <TextBlock Text="{Binding Text, ElementName=sourceTextBox}"
                                Style="{StaticResource ValueDisplay}" Margin="0,0,0,14"/>
