@@ -3,7 +3,10 @@ using System.Windows.Input;
 namespace ЛР_1.ViewModels
 {
     /// <summary>
-    /// ViewModel для демонстрации одноразовой привязки (OneTime).
+    /// ViewModel для вкладки «Одноразовая привязка» (ветка master — ручная реализация).
+    /// 
+    /// Команда UpdateValuesCommand создаётся в конструкторе
+    /// как экземпляр RelayCommand — нашей собственной реализации ICommand.
     /// </summary>
     public class OneTimeBindingViewModel : ViewModelBase
     {
@@ -36,13 +39,26 @@ namespace ЛР_1.ViewModels
             set => SetProperty(ref _updateCount, value);
         }
 
+        /// <summary>
+        /// Команда для кнопки «Обновить значения».
+        /// Тип ICommand — интерфейс WPF, к которому привязывается Button.Command.
+        /// Инициализируется в конструкторе через new RelayCommand(...).
+        /// </summary>
         public ICommand UpdateValuesCommand { get; }
 
+        /// <summary>
+        /// Конструктор: создаём команду вручную, передавая метод как делегат.
+        /// В ветке community-toolkit это заменяется атрибутом [RelayCommand].
+        /// </summary>
         public OneTimeBindingViewModel()
         {
             UpdateValuesCommand = new RelayCommand(UpdateValues);
         }
 
+        /// <summary>
+        /// Обновляет все свойства. OneTime-привязки в UI НЕ обновятся,
+        /// OneWay-привязки — обновятся.
+        /// </summary>
         private void UpdateValues()
         {
             UpdateCount++;
