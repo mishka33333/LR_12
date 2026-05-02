@@ -1,11 +1,15 @@
-<!-- 
-    Главное окно приложения.
-    Содержит TabControl с пятью вкладками, каждая из которых
-    вынесена в отдельный UserControl (в папке Views/).
-    
-    Title привязан к свойству Title в MainViewModel (Mode=OneWay по умолчанию для TextBlock).
-    DataContext устанавливается в MainWindow.xaml.cs (code-behind).
-    Background берётся из словаря ресурсов Styles/Colors.xaml.
+<!--
+    Главное окно приложения (ветка LR_2/resx).
+
+    Изменения по сравнению с ЛР-1:
+      1. Добавлен xmlns:loc — пространство имён LocalizationManager.
+      2. Заголовок окна привязан к LocalizationManager через индексатор [AppTitle].
+      3. В шапке окна добавлен ComboBox выбора языка (SelectedLanguage → MainViewModel).
+      4. Заголовки вкладок переведены через [Tab_*].
+
+    Синтаксис привязки к LocalizationManager:
+        {Binding [КлючРесурса], Source={x:Static loc:LocalizationManager.Instance}}
+    При смене языка PropertyChanged("Item[]") обновляет все такие привязки.
 -->
 <Window x:Class="ЛР_1.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -13,37 +17,61 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:views="clr-namespace:ЛР_1.Views"
+        xmlns:loc="clr-namespace:ЛР_1.Localization"
         mc:Ignorable="d"
-        Title="{Binding Title}"
+        Title="{Binding [AppTitle], Source={x:Static loc:LocalizationManager.Instance}}"
         Height="750" Width="1100"
         MinHeight="600" MinWidth="900"
         Background="{StaticResource PrimaryBgBrush}"
         WindowStartupLocation="CenterScreen">
 
-    <!-- TabControl с пятью вкладками — по одной на каждый тип привязки + триггеры.
-         Каждая вкладка (TabItem) содержит отдельный UserControl.
-         Это выполняет требование задачи: «Содержимое каждой вкладки
-         должно быть вынесено в отдельный элемент». -->
-    <TabControl>
-        <!-- Вкладка a: Привязка по умолчанию (Default) -->
-        <TabItem Header="📋 Привязка по умолчанию">
-            <views:DefaultBindingView/>
-        </TabItem>
-        <!-- Вкладка b: Двухсторонняя привязка (TwoWay) -->
-        <TabItem Header="🔄 Двухсторонняя привязка">
-            <views:TwoWayBindingView/>
-        </TabItem>
-        <!-- Вкладка c: Одноразовая привязка (OneTime) -->
-        <TabItem Header="🔒 Одноразовая привязка">
-            <views:OneTimeBindingView/>
-        </TabItem>
-        <!-- Вкладка d: Односторонние привязки (OneWay / OneWayToSource) -->
-        <TabItem Header="➡️ Односторонние привязки">
-            <views:OneWayBindingsView/>
-        </TabItem>
-        <!-- Вкладка e: Триггеры WPF -->
-        <TabItem Header="⚡ Триггеры">
-            <views:TriggersView/>
-        </TabItem>
-    </TabControl>
+    <DockPanel>
+        <!-- ── Шапка с выбором языка ──────────────────────────────────────── -->
+        <!-- DockPanel.Dock=Top помещает панель языка над TabControl -->
+        <Border DockPanel.Dock="Top"
+                Background="{StaticResource SecondaryBgBrush}"
+                BorderBrush="{StaticResource CardBorderBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="16,6">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center">
+                <!-- Подпись «Язык:» / «Language:» — тоже локализована -->
+                <TextBlock Text="{Binding [LangLabel], Source={x:Static loc:LocalizationManager.Instance}}"
+                           VerticalAlignment="Center"
+                           Margin="0,0,8,0"
+                           Foreground="{StaticResource SubtitleBrush}"/>
+                <!-- ComboBox привязан TwoWay к MainViewModel.SelectedLanguage -->
+                <ComboBox ItemsSource="{Binding AvailableLanguages}"
+                          SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                          DisplayMemberPath="DisplayName"
+                          MinWidth="130"
+                          VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ── TabControl с пятью вкладками ──────────────────────────────── -->
+        <TabControl>
+            <!-- Вкладка a: Привязка по умолчанию -->
+            <TabItem Header="{Binding [Tab_Default], Source={x:Static loc:LocalizationManager.Instance}}">
+                <views:DefaultBindingView/>
+            </TabItem>
+            <!-- Вкладка b: Двухсторонняя привязка -->
+            <TabItem Header="{Binding [Tab_TwoWay], Source={x:Static loc:LocalizationManager.Instance}}">
+                <views:TwoWayBindingView/>
+            </TabItem>
+            <!-- Вкладка c: Одноразовая привязка -->
+            <TabItem Header="{Binding [Tab_OneTime], Source={x:Static loc:LocalizationManager.Instance}}">
+                <views:OneTimeBindingView/>
+            </TabItem>
+            <!-- Вкладка d: Односторонние привязки -->
+            <TabItem Header="{Binding [Tab_OneWay], Source={x:Static loc:LocalizationManager.Instance}}">
+                <views:OneWayBindingsView/>
+            </TabItem>
+            <!-- Вкладка e: Триггеры -->
+            <TabItem Header="{Binding [Tab_Triggers], Source={x:Static loc:LocalizationManager.Instance}}">
+                <views:TriggersView/>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
 </Window>

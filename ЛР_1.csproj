@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -6,10 +6,32 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <!-- Нейтральный язык приложения — русский (файл Strings.resx) -->
+    <NeutralLanguage>ru</NeutralLanguage>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <!--
+    Явное включение RESX-файлов как EmbeddedResource.
+    Strings.resx      — ресурс по умолчанию (русский, NeutralLanguage=ru)
+    Strings.en.resx   — английский вариант (культура en)
+    
+    Генератор кода (ResXFileCodeGenerator) создаёт класс Strings с типизированными
+    свойствами. Мы НЕ используем этот класс напрямую — вместо этого обращаемся
+    к ресурсам через ResourceManager в LocalizationManager, что позволяет
+    динамически менять язык без перезапуска приложения.
+  -->
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\Strings.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Strings.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Strings.en.resx">
+      <DependentUpon>Strings.resx</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
 
 </Project>

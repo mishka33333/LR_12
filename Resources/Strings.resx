@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string"/>
+              <xsd:attribute ref="xml:space"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string"/>
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+
+  <!-- Главное окно -->
+  <data name="AppTitle" xml:space="preserve"><value>ЛР-1 — Привязки данных и триггеры WPF</value></data>
+  <data name="LangLabel" xml:space="preserve"><value>Язык:</value></data>
+
+  <!-- Вкладки -->
+  <data name="Tab_Default" xml:space="preserve"><value>📋 Привязка по умолчанию</value></data>
+  <data name="Tab_TwoWay" xml:space="preserve"><value>🔄 Двухсторонняя привязка</value></data>
+  <data name="Tab_OneTime" xml:space="preserve"><value>🔒 Одноразовая привязка</value></data>
+  <data name="Tab_OneWay" xml:space="preserve"><value>➡️ Односторонние привязки</value></data>
+  <data name="Tab_Triggers" xml:space="preserve"><value>⚡ Триггеры</value></data>
+
+  <!-- DefaultBindingView -->
+  <data name="Default_Title" xml:space="preserve"><value>Привязка по умолчанию (Default)</value></data>
+  <data name="Default_Subtitle" xml:space="preserve"><value>Режим привязки зависит от свойства: TextBox.Text → TwoWay, TextBlock.Text → OneWay, Slider.Value → TwoWay.</value></data>
+  <data name="Default_DirectGroup" xml:space="preserve"><value>🔗 Прямая привязка (ElementName)</value></data>
+  <data name="Default_EnterText" xml:space="preserve"><value>Введите текст (TextBox → TextBlock):</value></data>
+  <data name="Default_TextPlaceholder" xml:space="preserve"><value>Введите текст...</value></data>
+  <data name="Default_MoveSlider" xml:space="preserve"><value>Перемещайте слайдер (Slider → ProgressBar):</value></data>
+  <data name="Default_Value" xml:space="preserve"><value>Значение: </value></data>
+  <data name="Default_CheckboxLabel" xml:space="preserve"><value>Флажок управляет видимостью (CheckBox → Border):</value></data>
+  <data name="Default_ShowPanel" xml:space="preserve"><value>Показать панель</value></data>
+  <data name="Default_PanelVisible" xml:space="preserve"><value>Эта панель видна, когда флажок включён</value></data>
+  <data name="Default_VmGroup" xml:space="preserve"><value>📦 Привязка через ViewModel</value></data>
+  <data name="Default_UserNameLabel" xml:space="preserve"><value>Имя пользователя (TextBox → ViewModel → TextBlock):</value></data>
+  <data name="Default_UserNameHint" xml:space="preserve"><value>TextBox.Text по умолчанию → TwoWay; TextBlock.Text → OneWay</value></data>
+  <data name="Default_SliderVmLabel" xml:space="preserve"><value>Слайдер (Slider → ViewModel → ProgressBar):</value></data>
+  <data name="Default_VmSliderPrefix" xml:space="preserve"><value>VM.SliderValue = </value></data>
+  <data name="Default_VisibilityLabel" xml:space="preserve"><value>Видимость через ViewModel:</value></data>
+  <data name="Default_VisibilityPanel" xml:space="preserve"><value>Видимость привязана к ViewModel.IsVisible</value></data>
+
+  <!-- TwoWayBindingView -->
+  <data name="TwoWay_Title" xml:space="preserve"><value>Двухсторонняя привязка (TwoWay)</value></data>
+  <data name="TwoWay_Subtitle" xml:space="preserve"><value>Изменения в UI обновляют источник, и наоборот. Оба направления синхронизированы.</value></data>
+  <data name="TwoWay_DirectGroup" xml:space="preserve"><value>🔗 Прямая привязка (ElementName)</value></data>
+  <data name="TwoWay_FieldA" xml:space="preserve"><value>Поле A (источник):</value></data>
+  <data name="TwoWay_FieldADefault" xml:space="preserve"><value>Введите текст</value></data>
+  <data name="TwoWay_FieldB" xml:space="preserve"><value>Поле B (TwoWay к полю A):</value></data>
+  <data name="TwoWay_BothSynced" xml:space="preserve"><value>Оба поля синхронизированы — измените любое из них</value></data>
+  <data name="TwoWay_SliderTextBox" xml:space="preserve"><value>Слайдер ↔ TextBox (TwoWay через ElementName):</value></data>
+  <data name="TwoWay_SliderHint" xml:space="preserve"><value>Введите число в TextBox или двигайте слайдер</value></data>
+  <data name="TwoWay_VmGroup" xml:space="preserve"><value>📦 Привязка через ViewModel</value></data>
+  <data name="TwoWay_SyncLabel" xml:space="preserve"><value>Два TextBox привязаны TwoWay к одному свойству VM.SyncText:</value></data>
+  <data name="TwoWay_SyncHint" xml:space="preserve"><value>Оба поля привязаны к SyncText — синхронизация через ViewModel</value></data>
+  <data name="TwoWay_NumericLabel" xml:space="preserve"><value>Slider ↔ TextBox через ViewModel (NumericValue):</value></data>
+  <data name="TwoWay_NumericPrefix" xml:space="preserve"><value>VM.NumericValue = </value></data>
+  <data name="TwoWay_ComboLabel" xml:space="preserve"><value>ComboBox ↔ ViewModel (SelectedColor):</value></data>
+  <data name="TwoWay_SelectedColor" xml:space="preserve"><value>Выбранный цвет: </value></data>
+
+  <!-- OneTimeBindingView -->
+  <data name="OneTime_Title" xml:space="preserve"><value>Одноразовая привязка (OneTime)</value></data>
+  <data name="OneTime_Subtitle" xml:space="preserve"><value>Значение считывается один раз при инициализации. Дальнейшие изменения источника НЕ отражаются в UI.</value></data>
+  <data name="OneTime_DirectGroup" xml:space="preserve"><value>🔗 Прямая привязка (ElementName)</value></data>
+  <data name="OneTime_SourceLabel" xml:space="preserve"><value>Источник — TextBox (измените текст):</value></data>
+  <data name="OneTime_SourceDefault" xml:space="preserve"><value>Начальное значение</value></data>
+  <data name="OneTime_OneTimeLabel" xml:space="preserve"><value>TextBlock с Mode=OneTime (не обновляется):</value></data>
+  <data name="OneTime_OneTimeHint" xml:space="preserve"><value>Значение зафиксировано при загрузке — изменения TextBox не отражаются</value></data>
+  <data name="OneTime_CompareLabel" xml:space="preserve"><value>Сравнение — TextBlock с привязкой по умолчанию:</value></data>
+  <data name="OneTime_CompareHint" xml:space="preserve"><value>Этот TextBlock обновляется, т.к. используется режим по умолчанию (OneWay)</value></data>
+  <data name="OneTime_VmGroup" xml:space="preserve"><value>📦 Привязка через ViewModel</value></data>
+  <data name="OneTime_TextLabel" xml:space="preserve"><value>Текст (OneTime):</value></data>
+  <data name="OneTime_DateLabel" xml:space="preserve"><value>Дата (OneTime):</value></data>
+  <data name="OneTime_NumberLabel" xml:space="preserve"><value>Число (OneTime):</value></data>
+  <data name="OneTime_UpdateButton" xml:space="preserve"><value>🔄 Обновить значения в ViewModel</value></data>
+  <data name="OneTime_UpdateHint" xml:space="preserve"><value>Нажмите кнопку — ViewModel обновится, но OneTime-привязки в UI не изменятся!</value></data>
+  <data name="OneTime_CompareBlock" xml:space="preserve"><value>Сравнение: те же свойства с Mode=OneWay</value></data>
+  <data name="OneTime_TextOneWayLabel" xml:space="preserve"><value>Текст (OneWay):</value></data>
+  <data name="OneTime_DateOneWayLabel" xml:space="preserve"><value>Дата (OneWay):</value></data>
+  <data name="OneTime_NumberOneWayLabel" xml:space="preserve"><value>Число (OneWay):</value></data>
+  <data name="OneTime_OneWayHint" xml:space="preserve"><value>Эти поля обновляются при нажатии кнопки, т.к. используют OneWay</value></data>
+
+  <!-- OneWayBindingsView -->
+  <data name="OneWay_Title" xml:space="preserve"><value>Односторонние привязки</value></data>
+  <data name="OneWay_Subtitle" xml:space="preserve"><value>OneWay — данные идут только от источника к цели. OneWayToSource — только от цели к источнику.</value></data>
+  <data name="OneWay_DirectGroup" xml:space="preserve"><value>🔗 OneWay — Прямая привязка (ElementName)</value></data>
+  <data name="OneWay_SliderLabel" xml:space="preserve"><value>Источник — Slider:</value></data>
+  <data name="OneWay_TextBlockLabel" xml:space="preserve"><value>TextBlock (OneWay ← Slider):</value></data>
+  <data name="OneWay_TextBoxLabel" xml:space="preserve"><value>TextBox (OneWay ← Slider) — редактирование не влияет на Slider:</value></data>
+  <data name="OneWay_TextBoxHint" xml:space="preserve"><value>TextBox получает значение из Slider, но ввод текста не изменяет Slider</value></data>
+  <data name="OneWay_VmGroup" xml:space="preserve"><value>📦 OneWay — Привязка через ViewModel</value></data>
+  <data name="OneWay_IncrementButton" xml:space="preserve"><value>➕ Увеличить счётчик</value></data>
+  <data name="OneWay_VmHint" xml:space="preserve"><value>Кнопка обновляет ViewModel → UI обновляется (OneWay)</value></data>
+  <data name="OneWay_ToSourceGroup" xml:space="preserve"><value>📦 OneWayToSource — Привязка через ViewModel</value></data>
+  <data name="OneWay_ToSourceLabel" xml:space="preserve"><value>TextBox с Mode=OneWayToSource (UI → ViewModel):</value></data>
+  <data name="OneWay_DisplayInfoLabel" xml:space="preserve"><value>Текущее значение ViewModel.SourceText:</value></data>
+  <data name="OneWay_SetFromVmButton" xml:space="preserve"><value>📝 Установить значение из ViewModel</value></data>
+  <data name="OneWay_ToSourceHint" xml:space="preserve"><value>Кнопка меняет VM.SourceText, но TextBox НЕ обновится (OneWayToSource: только UI→VM)</value></data>
+
+  <!-- TriggersView -->
+  <data name="Triggers_Title" xml:space="preserve"><value>Триггеры WPF</value></data>
+  <data name="Triggers_Subtitle" xml:space="preserve"><value>Демонстрация типов триггеров: Property Trigger, DataTrigger, MultiTrigger, MultiDataTrigger, EventTrigger.</value></data>
+  <data name="Triggers_PropGroup" xml:space="preserve"><value>1️⃣ Property Trigger (Trigger)</value></data>
+  <data name="Triggers_PropHint" xml:space="preserve"><value>Срабатывает при изменении свойства элемента (IsMouseOver, IsFocused и т.д.)</value></data>
+  <data name="Triggers_HoverMe" xml:space="preserve"><value>Наведите мышь</value></data>
+  <data name="Triggers_ClickFocus" xml:space="preserve"><value>Кликните для фокуса</value></data>
+  <data name="Triggers_PropTriggerHint" xml:space="preserve"><value>Trigger: Property="IsMouseOver" Value="True" → меняет Background</value></data>
+  <data name="Triggers_DataGroup" xml:space="preserve"><value>2️⃣ DataTrigger</value></data>
+  <data name="Triggers_DataHint" xml:space="preserve"><value>Срабатывает при определённом значении привязанного свойства ViewModel.</value></data>
+  <data name="Triggers_SelectStatus" xml:space="preserve"><value>Выберите статус:</value></data>
+  <data name="Triggers_StatusNormal" xml:space="preserve"><value>Норма</value></data>
+  <data name="Triggers_StatusWarning" xml:space="preserve"><value>Внимание</value></data>
+  <data name="Triggers_StatusError" xml:space="preserve"><value>Ошибка</value></data>
+  <data name="Triggers_StatusPrefix" xml:space="preserve"><value>Статус: </value></data>
+  <data name="Triggers_DataTriggerHint" xml:space="preserve"><value>DataTrigger: Binding="{Binding Status}" Value="Ошибка" → красный фон</value></data>
+  <data name="Triggers_MultiGroup" xml:space="preserve"><value>3️⃣ MultiTrigger</value></data>
+  <data name="Triggers_MultiHint" xml:space="preserve"><value>Срабатывает когда ВСЕ условия на свойствах элемента выполнены одновременно.</value></data>
+  <data name="Triggers_ClickAndHover" xml:space="preserve"><value>Кликните (фокус) И наведите мышь одновременно</value></data>
+  <data name="Triggers_MultiTriggerHint" xml:space="preserve"><value>MultiTrigger: IsMouseOver=True AND IsFocused=True → градиент</value></data>
+  <data name="Triggers_MultiDataGroup" xml:space="preserve"><value>4️⃣ MultiDataTrigger</value></data>
+  <data name="Triggers_MultiDataHint" xml:space="preserve"><value>Срабатывает когда несколько условий на привязанных данных выполнены одновременно.</value></data>
+  <data name="Triggers_IsActive" xml:space="preserve"><value>Активен (IsActive)</value></data>
+  <data name="Triggers_IsHighPriority" xml:space="preserve"><value>Высокий приоритет (IsHighPriority)</value></data>
+  <data name="Triggers_EnableBoth" xml:space="preserve"><value>Включите оба флажка</value></data>
+  <data name="Triggers_Critical" xml:space="preserve"><value>⚠ КРИТИЧЕСКАЯ ЗАДАЧА ⚠</value></data>
+  <data name="Triggers_MultiDataTriggerHint" xml:space="preserve"><value>MultiDataTrigger: IsActive=True AND IsHighPriority=True → красно-оранжевый градиент</value></data>
+  <data name="Triggers_EventGroup" xml:space="preserve"><value>5️⃣ EventTrigger</value></data>
+  <data name="Triggers_EventHint" xml:space="preserve"><value>Запускает анимацию при возникновении события (MouseEnter, Loaded, Click и т.д.)</value></data>
+  <data name="Triggers_HoverScale" xml:space="preserve"><value>Наведите мышь — анимация масштабирования</value></data>
+  <data name="Triggers_PulseAnim" xml:space="preserve"><value>Пульсирующая анимация (EventTrigger на Loaded)</value></data>
+  <data name="Triggers_EventTriggerHint" xml:space="preserve"><value>EventTrigger: RoutedEvent="MouseEnter" → Storyboard с DoubleAnimation</value></data>
+
+  <!-- MessageBox -->
+  <data name="Msg_LangChanged" xml:space="preserve"><value>Язык интерфейса изменён на: </value></data>
+  <data name="Msg_LangChangedTitle" xml:space="preserve"><value>Смена языка</value></data>
+  <data name="Lang_Russian" xml:space="preserve"><value>Русский</value></data>
+  <data name="Lang_English" xml:space="preserve"><value>English</value></data>
+</root>

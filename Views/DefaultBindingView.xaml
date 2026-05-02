@@ -1,64 +1,51 @@
 <!--
-    Вкладка «Привязка по умолчанию» (Default Binding).
-    
-    Показывает, что WPF сам выбирает режим привязки в зависимости от элемента:
-      - TextBox.Text → TwoWay по умолчанию (ввод обновляет источник)
-      - TextBlock.Text → OneWay по умолчанию (только отображение)
-      - Slider.Value → TwoWay по умолчанию
-      - ProgressBar.Value → OneWay по умолчанию
-    
-    Демонстрируются ДВА подхода к привязке:
-      1. Прямая привязка (ElementName) — один элемент привязан к другому напрямую.
-      2. Привязка через ViewModel — элементы привязаны к свойствам ViewModel.
+    Вкладка «Привязка по умолчанию» (ветка LR_2/resx).
+
+    Все статические тексты заменены на привязки к LocalizationManager через индексатор.
+    Синтаксис: {Binding [КлючРесурса], Source={x:Static loc:LocalizationManager.Instance}}
 -->
 <UserControl x:Class="ЛР_1.Views.DefaultBindingView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="clr-namespace:ЛР_1.ViewModels">
+             xmlns:vm="clr-namespace:ЛР_1.ViewModels"
+             xmlns:loc="clr-namespace:ЛР_1.Localization">
 
-    <!-- DataContext устанавливается прямо в XAML — создаётся экземпляр ViewModel -->
     <UserControl.DataContext>
         <vm:DefaultBindingViewModel/>
     </UserControl.DataContext>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="4">
         <StackPanel>
-            <TextBlock Style="{StaticResource SectionTitle}" Text="Привязка по умолчанию (Default)"/>
+            <TextBlock Style="{StaticResource SectionTitle}"
+                       Text="{Binding [Default_Title], Source={x:Static loc:LocalizationManager.Instance}}"/>
             <TextBlock Style="{StaticResource SectionSubtitle}"
-                       Text="Режим привязки зависит от свойства: TextBox.Text → TwoWay, TextBlock.Text → OneWay, Slider.Value → TwoWay."/>
+                       Text="{Binding [Default_Subtitle], Source={x:Static loc:LocalizationManager.Instance}}"/>
 
             <!-- ===== БЛОК 1: Прямая привязка через ElementName ===== -->
-            <!-- Элементы связаны друг с другом напрямую, без ViewModel -->
-            <GroupBox Header="🔗 Прямая привязка (ElementName)">
+            <GroupBox Header="{Binding [Default_DirectGroup], Source={x:Static loc:LocalizationManager.Instance}}">
                 <StackPanel>
-                    <!-- Пример 1: TextBox → TextBlock через ElementName -->
-                    <Label Content="Введите текст (TextBox → TextBlock):"/>
-                    <!-- Источник данных — этот TextBox (x:Name задаёт имя для ссылки) -->
-                    <TextBox x:Name="sourceTextBox" Text="Введите текст..." Margin="0,0,0,6"/>
-                    <!-- Привязка к свойству Text элемента sourceTextBox.
-                         ElementName указывает на элемент-источник по имени.
-                         Режим по умолчанию для TextBlock.Text → OneWay -->
+                    <Label Content="{Binding [Default_EnterText], Source={x:Static loc:LocalizationManager.Instance}}"/>
+                    <TextBox x:Name="sourceTextBox"
+                             Text="{Binding [Default_TextPlaceholder], Source={x:Static loc:LocalizationManager.Instance}}"
+                             Margin="0,0,0,6"/>
                     <TextBlock Text="{Binding Text, ElementName=sourceTextBox}"
                                Style="{StaticResource ValueDisplay}" Margin="0,0,0,14"/>
 
-                    <!-- Пример 2: Slider → ProgressBar через ElementName -->
-                    <Label Content="Перемещайте слайдер (Slider → ProgressBar):"/>
+                    <Label Content="{Binding [Default_MoveSlider], Source={x:Static loc:LocalizationManager.Instance}}"/>
                     <Slider x:Name="sourceSlider" Minimum="0" Maximum="100" Value="40"
                             Margin="0,4,0,6"/>
-                    <!-- ProgressBar.Value привязан к Slider.Value. Режим по умолчанию → OneWay -->
                     <ProgressBar Value="{Binding Value, ElementName=sourceSlider}"
                                  Maximum="100" Margin="0,0,0,6"/>
-                    <!-- StringFormat=F1 — отображаем число с 1 знаком после запятой -->
                     <TextBlock Style="{StaticResource HintText}">
-                        <Run Text="Значение: "/><Run Text="{Binding Value, ElementName=sourceSlider, StringFormat=F1}"/>
+                        <Run Text="{Binding [Default_Value], Source={x:Static loc:LocalizationManager.Instance}, Mode=OneWay}"/>
+                        <Run Text="{Binding Value, ElementName=sourceSlider, StringFormat=F1}"/>
                     </TextBlock>
 
-                    <!-- Пример 3: CheckBox → Видимость Border через DataTrigger + ElementName -->
-                    <Label Content="Флажок управляет видимостью (CheckBox → Border):" Margin="0,10,0,0"/>
-                    <CheckBox x:Name="toggleCheckDirect" Content="Показать панель" IsChecked="True"
-                              Margin="0,4,0,6"/>
-                    <!-- DataTrigger следит за IsChecked CheckBox'а через ElementName.
-                         Когда IsChecked=False → Visibility=Collapsed (панель скрывается) -->
+                    <Label Content="{Binding [Default_CheckboxLabel], Source={x:Static loc:LocalizationManager.Instance}}"
+                           Margin="0,10,0,0"/>
+                    <CheckBox x:Name="toggleCheckDirect"
+                              Content="{Binding [Default_ShowPanel], Source={x:Static loc:LocalizationManager.Instance}}"
+                              IsChecked="True" Margin="0,4,0,6"/>
                     <Border Background="{StaticResource AccentGradient}" CornerRadius="8"
                             Padding="16,12" Margin="0,4,0,0">
                         <Border.Style>
@@ -71,51 +58,46 @@
                                 </Style.Triggers>
                             </Style>
                         </Border.Style>
-                        <TextBlock Text="Эта панель видна, когда флажок включён"
+                        <TextBlock Text="{Binding [Default_PanelVisible], Source={x:Static loc:LocalizationManager.Instance}}"
                                    Foreground="White" FontWeight="SemiBold"/>
                     </Border>
                 </StackPanel>
             </GroupBox>
 
             <!-- ===== БЛОК 2: Привязка через ViewModel ===== -->
-            <!-- Элементы привязаны к свойствам DefaultBindingViewModel -->
-            <GroupBox Header="📦 Привязка через ViewModel">
+            <GroupBox Header="{Binding [Default_VmGroup], Source={x:Static loc:LocalizationManager.Instance}}">
                 <StackPanel>
-                    <!-- TextBox привязан к UserName (TwoWay по умолчанию для TextBox.Text).
-                         TextBlock привязан к тому же UserName (OneWay по умолчанию).
-                         Изменения в TextBox → обновляют VM → обновляют TextBlock -->
-                    <Label Content="Имя пользователя (TextBox → ViewModel → TextBlock):"/>
+                    <Label Content="{Binding [Default_UserNameLabel], Source={x:Static loc:LocalizationManager.Instance}}"/>
                     <TextBox Text="{Binding UserName}" Margin="0,0,0,6"/>
                     <TextBlock Text="{Binding UserName}"
                                Style="{StaticResource ValueDisplay}" Margin="0,0,0,4"/>
                     <TextBlock Style="{StaticResource HintText}"
-                               Text="TextBox.Text по умолчанию → TwoWay; TextBlock.Text → OneWay"/>
+                               Text="{Binding [Default_UserNameHint], Source={x:Static loc:LocalizationManager.Instance}}"/>
 
-                    <!-- Slider и ProgressBar привязаны к SliderValue через ViewModel -->
-                    <Label Content="Слайдер (Slider → ViewModel → ProgressBar):" Margin="0,10,0,0"/>
+                    <Label Content="{Binding [Default_SliderVmLabel], Source={x:Static loc:LocalizationManager.Instance}}"
+                           Margin="0,10,0,0"/>
                     <Slider Minimum="0" Maximum="100" Value="{Binding SliderValue}" Margin="0,4,0,6"/>
                     <ProgressBar Value="{Binding SliderValue}" Maximum="100" Margin="0,0,0,6"/>
                     <TextBlock Style="{StaticResource HintText}">
-                        <Run Text="VM.SliderValue = "/><Run Text="{Binding SliderValue, StringFormat=F1, Mode=OneWay}"/>
+                        <Run Text="{Binding [Default_VmSliderPrefix], Source={x:Static loc:LocalizationManager.Instance}, Mode=OneWay}"/>
+                        <Run Text="{Binding SliderValue, StringFormat=F1, Mode=OneWay}"/>
                     </TextBlock>
 
-                    <!-- CheckBox привязан к IsVisible (TwoWay по умолчанию для IsChecked).
-                         DataTrigger привязан к тому же свойству через ViewModel (без ElementName!) -->
-                    <Label Content="Видимость через ViewModel:" Margin="0,10,0,0"/>
+                    <Label Content="{Binding [Default_VisibilityLabel], Source={x:Static loc:LocalizationManager.Instance}}"
+                           Margin="0,10,0,0"/>
                     <CheckBox Content="IsVisible" IsChecked="{Binding IsVisible}" Margin="0,4,0,6"/>
                     <Border Background="{StaticResource AccentGradient}" CornerRadius="8"
                             Padding="16,12" Margin="0,4,0,0">
                         <Border.Style>
                             <Style TargetType="Border">
                                 <Style.Triggers>
-                                    <!-- Здесь Binding без ElementName — данные берутся из DataContext (ViewModel) -->
                                     <DataTrigger Binding="{Binding IsVisible}" Value="False">
                                         <Setter Property="Visibility" Value="Collapsed"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
                         </Border.Style>
-                        <TextBlock Text="Видимость привязана к ViewModel.IsVisible"
+                        <TextBlock Text="{Binding [Default_VisibilityPanel], Source={x:Static loc:LocalizationManager.Instance}}"
                                    Foreground="White" FontWeight="SemiBold"/>
                     </Border>
                 </StackPanel>

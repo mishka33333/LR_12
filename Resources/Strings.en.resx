@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string"/>
+              <xsd:attribute ref="xml:space"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string"/>
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+
+  <!-- Main window -->
+  <data name="AppTitle" xml:space="preserve"><value>LW-1 — WPF Data Bindings and Triggers</value></data>
+  <data name="LangLabel" xml:space="preserve"><value>Language:</value></data>
+
+  <!-- Tabs -->
+  <data name="Tab_Default" xml:space="preserve"><value>📋 Default Binding</value></data>
+  <data name="Tab_TwoWay" xml:space="preserve"><value>🔄 Two-Way Binding</value></data>
+  <data name="Tab_OneTime" xml:space="preserve"><value>🔒 One-Time Binding</value></data>
+  <data name="Tab_OneWay" xml:space="preserve"><value>➡️ One-Way Bindings</value></data>
+  <data name="Tab_Triggers" xml:space="preserve"><value>⚡ Triggers</value></data>
+
+  <!-- DefaultBindingView -->
+  <data name="Default_Title" xml:space="preserve"><value>Default Binding</value></data>
+  <data name="Default_Subtitle" xml:space="preserve"><value>Binding mode depends on the property: TextBox.Text → TwoWay, TextBlock.Text → OneWay, Slider.Value → TwoWay.</value></data>
+  <data name="Default_DirectGroup" xml:space="preserve"><value>🔗 Direct Binding (ElementName)</value></data>
+  <data name="Default_EnterText" xml:space="preserve"><value>Enter text (TextBox → TextBlock):</value></data>
+  <data name="Default_TextPlaceholder" xml:space="preserve"><value>Type here...</value></data>
+  <data name="Default_MoveSlider" xml:space="preserve"><value>Move the slider (Slider → ProgressBar):</value></data>
+  <data name="Default_Value" xml:space="preserve"><value>Value: </value></data>
+  <data name="Default_CheckboxLabel" xml:space="preserve"><value>Checkbox controls visibility (CheckBox → Border):</value></data>
+  <data name="Default_ShowPanel" xml:space="preserve"><value>Show panel</value></data>
+  <data name="Default_PanelVisible" xml:space="preserve"><value>This panel is visible when the checkbox is checked</value></data>
+  <data name="Default_VmGroup" xml:space="preserve"><value>📦 Binding via ViewModel</value></data>
+  <data name="Default_UserNameLabel" xml:space="preserve"><value>User name (TextBox → ViewModel → TextBlock):</value></data>
+  <data name="Default_UserNameHint" xml:space="preserve"><value>TextBox.Text defaults to TwoWay; TextBlock.Text defaults to OneWay</value></data>
+  <data name="Default_SliderVmLabel" xml:space="preserve"><value>Slider (Slider → ViewModel → ProgressBar):</value></data>
+  <data name="Default_VmSliderPrefix" xml:space="preserve"><value>VM.SliderValue = </value></data>
+  <data name="Default_VisibilityLabel" xml:space="preserve"><value>Visibility via ViewModel:</value></data>
+  <data name="Default_VisibilityPanel" xml:space="preserve"><value>Visibility is bound to ViewModel.IsVisible</value></data>
+
+  <!-- TwoWayBindingView -->
+  <data name="TwoWay_Title" xml:space="preserve"><value>Two-Way Binding (TwoWay)</value></data>
+  <data name="TwoWay_Subtitle" xml:space="preserve"><value>Changes in UI update the source, and vice versa. Both directions are synchronized.</value></data>
+  <data name="TwoWay_DirectGroup" xml:space="preserve"><value>🔗 Direct Binding (ElementName)</value></data>
+  <data name="TwoWay_FieldA" xml:space="preserve"><value>Field A (source):</value></data>
+  <data name="TwoWay_FieldADefault" xml:space="preserve"><value>Enter text</value></data>
+  <data name="TwoWay_FieldB" xml:space="preserve"><value>Field B (TwoWay to Field A):</value></data>
+  <data name="TwoWay_BothSynced" xml:space="preserve"><value>Both fields are synchronized — change either one</value></data>
+  <data name="TwoWay_SliderTextBox" xml:space="preserve"><value>Slider ↔ TextBox (TwoWay via ElementName):</value></data>
+  <data name="TwoWay_SliderHint" xml:space="preserve"><value>Enter a number in TextBox or move the slider</value></data>
+  <data name="TwoWay_VmGroup" xml:space="preserve"><value>📦 Binding via ViewModel</value></data>
+  <data name="TwoWay_SyncLabel" xml:space="preserve"><value>Two TextBoxes bound TwoWay to the same VM.SyncText property:</value></data>
+  <data name="TwoWay_SyncHint" xml:space="preserve"><value>Both fields are bound to SyncText — synchronized via ViewModel</value></data>
+  <data name="TwoWay_NumericLabel" xml:space="preserve"><value>Slider ↔ TextBox via ViewModel (NumericValue):</value></data>
+  <data name="TwoWay_NumericPrefix" xml:space="preserve"><value>VM.NumericValue = </value></data>
+  <data name="TwoWay_ComboLabel" xml:space="preserve"><value>ComboBox ↔ ViewModel (SelectedColor):</value></data>
+  <data name="TwoWay_SelectedColor" xml:space="preserve"><value>Selected color: </value></data>
+
+  <!-- OneTimeBindingView -->
+  <data name="OneTime_Title" xml:space="preserve"><value>One-Time Binding (OneTime)</value></data>
+  <data name="OneTime_Subtitle" xml:space="preserve"><value>Value is read once at initialization. Further source changes are NOT reflected in the UI.</value></data>
+  <data name="OneTime_DirectGroup" xml:space="preserve"><value>🔗 Direct Binding (ElementName)</value></data>
+  <data name="OneTime_SourceLabel" xml:space="preserve"><value>Source — TextBox (change the text):</value></data>
+  <data name="OneTime_SourceDefault" xml:space="preserve"><value>Initial value</value></data>
+  <data name="OneTime_OneTimeLabel" xml:space="preserve"><value>TextBlock with Mode=OneTime (does not update):</value></data>
+  <data name="OneTime_OneTimeHint" xml:space="preserve"><value>Value was fixed at load time — TextBox changes are not reflected</value></data>
+  <data name="OneTime_CompareLabel" xml:space="preserve"><value>Comparison — TextBlock with default binding:</value></data>
+  <data name="OneTime_CompareHint" xml:space="preserve"><value>This TextBlock updates because it uses the default mode (OneWay)</value></data>
+  <data name="OneTime_VmGroup" xml:space="preserve"><value>📦 Binding via ViewModel</value></data>
+  <data name="OneTime_TextLabel" xml:space="preserve"><value>Text (OneTime):</value></data>
+  <data name="OneTime_DateLabel" xml:space="preserve"><value>Date (OneTime):</value></data>
+  <data name="OneTime_NumberLabel" xml:space="preserve"><value>Number (OneTime):</value></data>
+  <data name="OneTime_UpdateButton" xml:space="preserve"><value>🔄 Update ViewModel values</value></data>
+  <data name="OneTime_UpdateHint" xml:space="preserve"><value>Click the button — ViewModel will update, but OneTime bindings in the UI will NOT change!</value></data>
+  <data name="OneTime_CompareBlock" xml:space="preserve"><value>Comparison: same properties with Mode=OneWay</value></data>
+  <data name="OneTime_TextOneWayLabel" xml:space="preserve"><value>Text (OneWay):</value></data>
+  <data name="OneTime_DateOneWayLabel" xml:space="preserve"><value>Date (OneWay):</value></data>
+  <data name="OneTime_NumberOneWayLabel" xml:space="preserve"><value>Number (OneWay):</value></data>
+  <data name="OneTime_OneWayHint" xml:space="preserve"><value>These fields update on button click because they use OneWay</value></data>
+
+  <!-- OneWayBindingsView -->
+  <data name="OneWay_Title" xml:space="preserve"><value>One-Way Bindings</value></data>
+  <data name="OneWay_Subtitle" xml:space="preserve"><value>OneWay — data flows only from source to target. OneWayToSource — only from target to source.</value></data>
+  <data name="OneWay_DirectGroup" xml:space="preserve"><value>🔗 OneWay — Direct Binding (ElementName)</value></data>
+  <data name="OneWay_SliderLabel" xml:space="preserve"><value>Source — Slider:</value></data>
+  <data name="OneWay_TextBlockLabel" xml:space="preserve"><value>TextBlock (OneWay ← Slider):</value></data>
+  <data name="OneWay_TextBoxLabel" xml:space="preserve"><value>TextBox (OneWay ← Slider) — editing does not affect the Slider:</value></data>
+  <data name="OneWay_TextBoxHint" xml:space="preserve"><value>TextBox receives value from Slider, but text input does not change the Slider</value></data>
+  <data name="OneWay_VmGroup" xml:space="preserve"><value>📦 OneWay — Binding via ViewModel</value></data>
+  <data name="OneWay_IncrementButton" xml:space="preserve"><value>➕ Increment counter</value></data>
+  <data name="OneWay_VmHint" xml:space="preserve"><value>Button updates ViewModel → UI updates (OneWay)</value></data>
+  <data name="OneWay_ToSourceGroup" xml:space="preserve"><value>📦 OneWayToSource — Binding via ViewModel</value></data>
+  <data name="OneWay_ToSourceLabel" xml:space="preserve"><value>TextBox with Mode=OneWayToSource (UI → ViewModel):</value></data>
+  <data name="OneWay_DisplayInfoLabel" xml:space="preserve"><value>Current value of ViewModel.SourceText:</value></data>
+  <data name="OneWay_SetFromVmButton" xml:space="preserve"><value>📝 Set value from ViewModel</value></data>
+  <data name="OneWay_ToSourceHint" xml:space="preserve"><value>Button changes VM.SourceText, but TextBox will NOT update (OneWayToSource: UI→VM only)</value></data>
+
+  <!-- TriggersView -->
+  <data name="Triggers_Title" xml:space="preserve"><value>WPF Triggers</value></data>
+  <data name="Triggers_Subtitle" xml:space="preserve"><value>Demonstration of trigger types: Property Trigger, DataTrigger, MultiTrigger, MultiDataTrigger, EventTrigger.</value></data>
+  <data name="Triggers_PropGroup" xml:space="preserve"><value>1️⃣ Property Trigger (Trigger)</value></data>
+  <data name="Triggers_PropHint" xml:space="preserve"><value>Fires when an element's property changes (IsMouseOver, IsFocused, etc.)</value></data>
+  <data name="Triggers_HoverMe" xml:space="preserve"><value>Hover your mouse</value></data>
+  <data name="Triggers_ClickFocus" xml:space="preserve"><value>Click to focus</value></data>
+  <data name="Triggers_PropTriggerHint" xml:space="preserve"><value>Trigger: Property="IsMouseOver" Value="True" → changes Background</value></data>
+  <data name="Triggers_DataGroup" xml:space="preserve"><value>2️⃣ DataTrigger</value></data>
+  <data name="Triggers_DataHint" xml:space="preserve"><value>Fires when a bound property reaches a specific value.</value></data>
+  <data name="Triggers_SelectStatus" xml:space="preserve"><value>Select status:</value></data>
+  <data name="Triggers_StatusNormal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Triggers_StatusWarning" xml:space="preserve"><value>Warning</value></data>
+  <data name="Triggers_StatusError" xml:space="preserve"><value>Error</value></data>
+  <data name="Triggers_StatusPrefix" xml:space="preserve"><value>Status: </value></data>
+  <data name="Triggers_DataTriggerHint" xml:space="preserve"><value>DataTrigger: Binding="{Binding Status}" Value="Error" → red background</value></data>
+  <data name="Triggers_MultiGroup" xml:space="preserve"><value>3️⃣ MultiTrigger</value></data>
+  <data name="Triggers_MultiHint" xml:space="preserve"><value>Fires when ALL conditions on element properties are true simultaneously.</value></data>
+  <data name="Triggers_ClickAndHover" xml:space="preserve"><value>Click (focus) AND hover simultaneously</value></data>
+  <data name="Triggers_MultiTriggerHint" xml:space="preserve"><value>MultiTrigger: IsMouseOver=True AND IsFocused=True → gradient</value></data>
+  <data name="Triggers_MultiDataGroup" xml:space="preserve"><value>4️⃣ MultiDataTrigger</value></data>
+  <data name="Triggers_MultiDataHint" xml:space="preserve"><value>Fires when multiple conditions on bound data are true simultaneously.</value></data>
+  <data name="Triggers_IsActive" xml:space="preserve"><value>Active (IsActive)</value></data>
+  <data name="Triggers_IsHighPriority" xml:space="preserve"><value>High priority (IsHighPriority)</value></data>
+  <data name="Triggers_EnableBoth" xml:space="preserve"><value>Enable both checkboxes</value></data>
+  <data name="Triggers_Critical" xml:space="preserve"><value>⚠ CRITICAL TASK ⚠</value></data>
+  <data name="Triggers_MultiDataTriggerHint" xml:space="preserve"><value>MultiDataTrigger: IsActive=True AND IsHighPriority=True → red-orange gradient</value></data>
+  <data name="Triggers_EventGroup" xml:space="preserve"><value>5️⃣ EventTrigger</value></data>
+  <data name="Triggers_EventHint" xml:space="preserve"><value>Starts an animation when an event fires (MouseEnter, Loaded, Click, etc.)</value></data>
+  <data name="Triggers_HoverScale" xml:space="preserve"><value>Hover your mouse — scale animation</value></data>
+  <data name="Triggers_PulseAnim" xml:space="preserve"><value>Pulse animation (EventTrigger on Loaded)</value></data>
+  <data name="Triggers_EventTriggerHint" xml:space="preserve"><value>EventTrigger: RoutedEvent="MouseEnter" → Storyboard with DoubleAnimation</value></data>
+
+  <!-- MessageBox -->
+  <data name="Msg_LangChanged" xml:space="preserve"><value>Interface language changed to: </value></data>
+  <data name="Msg_LangChangedTitle" xml:space="preserve"><value>Language Changed</value></data>
+  <data name="Lang_Russian" xml:space="preserve"><value>Russian</value></data>
+  <data name="Lang_English" xml:space="preserve"><value>English</value></data>
+</root>
